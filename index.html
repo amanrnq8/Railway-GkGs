@@ -39,9 +39,9 @@
     }
 
     .app-wrap {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 14px 14px 48px;
+      padding: 14px 14px 52px;
     }
 
     .topbar {
@@ -49,7 +49,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 2px 16px;
+      padding: 10px 2px 14px;
     }
 
     .brand {
@@ -60,13 +60,13 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 17px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -81,7 +81,7 @@
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .btn {
@@ -91,7 +91,7 @@
       gap: 6px;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 15px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
@@ -106,8 +106,10 @@
     .btn-secondary:hover:not(:disabled) { background: #f8fafc; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-warn { background: var(--warn-soft); color: #b45309; border-color: #fde68a; }
     .btn-ghost { background: transparent; color: var(--muted); padding: 8px 10px; }
-    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
     .btn-block { width: 100%; }
 
     .badge {
@@ -131,15 +133,139 @@
 
     .alert {
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      margin-bottom: 14px;
+      padding: 11px 13px;
+      font-size: 13px;
+      margin-bottom: 12px;
       border: 1px solid transparent;
+      word-break: break-word;
     }
     .alert-error { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
     .alert-warn { background: var(--warn-soft); color: #92400e; border-color: #fde68a; }
     .alert-success { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
 
+    /* Home Mode Tabs & Breadcrumb */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e9edf7;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .crumb {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0;
+    }
+    .crumb.current {
+      color: var(--text);
+      cursor: default;
+    }
+    .crumb-sep { color: var(--muted); }
+
+    /* Folder Cards */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .folder-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .folder-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .folder-card.topic {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 15px;
+    }
+    .folder-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .folder-icon-wrap.topic-ico {
+      background: #fef3c7;
+    }
+    .folder-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .folder-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chevron {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Quiz Part Cards */
     .quiz-item {
       display: flex;
       flex-direction: column;
@@ -156,12 +282,14 @@
       align-items: center;
     }
     .quiz-title { font-size: 16px; font-weight: 700; }
+    .quiz-path { font-size: 12px; color: var(--primary); font-weight: 600; }
     .quiz-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
+    /* Forms & Chips */
     label.field-label {
       display: block;
       font-size: 13px;
@@ -173,6 +301,7 @@
     input[type="password"],
     input[type="date"],
     input[type="number"],
+    select,
     textarea {
       width: 100%;
       font-family: inherit;
@@ -185,11 +314,54 @@
       outline: none;
       transition: border-color 0.15s;
     }
-    input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
-    textarea { min-height: 220px; resize: vertical; line-height: 1.5; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+    textarea { min-height: 230px; resize: vertical; line-height: 1.55; }
     .form-row { margin-bottom: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .folder-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .folder-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
     /* Live Test Header */
     .test-header {
@@ -314,10 +486,7 @@
     .pal-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
 
     /* Scorecard */
-    .score-hero {
-      text-align: center;
-      padding: 20px 14px;
-    }
+    .score-hero { text-align: center; padding: 20px 14px; }
     .score-big { font-size: 38px; font-weight: 700; color: var(--primary); line-height: 1.1; }
     .score-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
     .stat-grid {
@@ -368,9 +537,20 @@
       margin-top: 6px;
       display: flex;
       gap: 8px;
+      word-break: break-word;
     }
     .rev-opt.correct { background: var(--success-soft); border-color: #6ee7b7; color: #065f46; font-weight: 600; }
     .rev-opt.wrong { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; font-weight: 600; }
+    .rev-exp {
+      margin-top: 9px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
 
     /* Leaderboard */
     .table-wrap { overflow-x: auto; }
@@ -394,35 +574,102 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--surface);
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-box h3 { font-size: 17px; margin-bottom: 6px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
 
-    .preview-list { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 10px; }
-    .preview-q { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-    .preview-q:last-child { border-bottom: none; }
+    /* Preview & Interactive Answer Fix */
+    .preview-list {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+    .preview-q {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .preview-q.needs-ans {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .preview-q:last-child { margin-bottom: 0; }
+    .pv-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pv-opts {
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 7px;
+      word-break: break-word;
+    }
+    .pv-ans-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pv-ans-btn {
+      min-width: 34px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pv-ans-btn.picked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
 
     .admin-quiz-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
     .admin-quiz-row:last-child { border-bottom: none; }
+    .admin-row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
-    .empty-state { text-align: center; padding: 30px 14px; color: var(--muted); font-size: 14px; }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 14px; }
 
-    @media (max-width: 460px) {
+    @media (max-width: 480px) {
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
+      .folder-grid { grid-template-columns: 1fr 1fr; }
       .score-big { font-size: 32px; }
+      .admin-quiz-row { flex-direction: column; align-items: flex-start; }
+      .admin-row-actions { width: 100%; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -443,15 +690,25 @@
       Database connect nahi ho saka. Kripya internet connection check karein aur page refresh karein.
     </div>
 
-    <!-- 1. HOME VIEW -->
+    <!-- 1. HOME VIEW (Folder Drill-Down + Latest) -->
     <section id="viewHome" class="view active">
+      <div id="homeSchemaBanner" class="alert alert-warn" style="display:none;"></div>
       <div id="homeError" class="alert alert-error" style="display:none;"></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h2 style="font-size:15px;font-weight:700;">Available Tests</h2>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeFoldersBtn">&#128193; विषय (Folders)</button>
+        <button class="mode-btn" id="modeLatestBtn">&#128338; सभी टेस्ट (Latest)</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h2 id="homeSectionHeading" style="font-size:15px;font-weight:700;">विषय चुनें</h2>
         <button class="btn btn-ghost btn-sm" id="refreshQuizzesBtn">&#8635; Refresh</button>
       </div>
+
+      <div id="folderBreadcrumb" class="breadcrumb-bar" style="display:none;"></div>
+
       <div id="quizListContainer">
-        <div class="card empty-state">Tests load ho rahe hain...</div>
+        <div class="card empty-state">टेस्ट लोड हो रहे हैं...</div>
       </div>
     </section>
 
@@ -499,6 +756,7 @@
     <!-- 3. RESULT & REVIEW VIEW -->
     <section id="viewResult" class="view">
       <div class="card score-hero">
+        <div class="quiz-path" id="resQuizPath" style="margin-bottom:4px;"></div>
         <span class="badge" id="resQuizTitle">Test Completed</span>
         <div class="score-big" id="resScore">0.00</div>
         <div class="score-sub" id="resScoreSub">out of 0 &bull; Accuracy 0%</div>
@@ -515,7 +773,7 @@
 
         <div class="grid-2" style="margin-top:14px;">
           <button class="btn btn-primary" id="resLeaderboardBtn">&#127942; Leaderboard</button>
-          <button class="btn btn-secondary" id="resHomeBtn">&larr; All Tests</button>
+          <button class="btn btn-secondary" id="resHomeBtn">&larr; वापस</button>
         </div>
       </div>
 
@@ -532,10 +790,11 @@
     <!-- 4. LEADERBOARD VIEW -->
     <section id="viewLeaderboard" class="view">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <button class="btn btn-secondary btn-sm" id="lbBackBtn">&larr; Back</button>
+        <button class="btn btn-secondary btn-sm" id="lbBackBtn">&larr; वापस</button>
         <button class="btn btn-ghost btn-sm" id="lbRefreshBtn">&#8635; Refresh</button>
       </div>
       <div class="card">
+        <div class="quiz-path" id="lbPath" style="margin-bottom:3px;"></div>
         <h2 style="font-size:16px;font-weight:700;" id="lbTitle">Leaderboard</h2>
         <p class="hint" id="lbMeta" style="margin-bottom:12px;">Ranked by highest score, then least time taken.</p>
         <div class="table-wrap" id="lbContainer"></div>
@@ -552,7 +811,7 @@
       <!-- Admin Login Box -->
       <div class="card" id="adminLoginCard">
         <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">Admin Login</h2>
-        <p class="hint" style="margin-bottom:12px;">Supabase SQL mein set kiya hua apna secret admin password dalein.</p>
+        <p class="hint" style="margin-bottom:12px;">Supabase SQL में सेट किया हुआ अपना सीक्रेट एडमिन पासवर्ड डालें।</p>
         <div id="adminLoginErr" class="alert alert-error" style="display:none;"></div>
         <div class="form-row">
           <label class="field-label" for="adminPassInput">Admin Password</label>
@@ -563,13 +822,37 @@
 
       <!-- Admin Panel Box -->
       <div id="adminPanelContent" style="display:none;">
+        <div id="adminSchemaWarn" class="alert alert-warn" style="display:none;"></div>
+
         <div class="card">
-          <h2 style="font-size:16px;font-weight:700;margin-bottom:12px;">Publish New Daily Quiz</h2>
+          <h2 style="font-size:16px;font-weight:700;margin-bottom:10px;">नया टेस्ट / पार्ट अपलोड करें</h2>
           <div id="adminPublishMsg" class="alert" style="display:none;"></div>
 
+          <!-- 2-Level Folder Selector -->
+          <div class="folder-box">
+            <div class="folder-box-title">
+              <span>&#128193; फोल्डर चुनें (Folder &rsaquo; विषय &rsaquo; Part)</span>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label" for="adminFolderInput">1. मुख्य फोल्डर (Subject)</label>
+              <input type="text" id="adminFolderInput" list="folderDatalist" placeholder="जैसे: Geography, History, Science..." value="Geography" />
+              <datalist id="folderDatalist"></datalist>
+              <div class="chip-row" id="folderChips"></div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:4px;">
+              <label class="field-label" for="adminSubfolderInput">2. विषय / टॉपिक (Sub-Folder)</label>
+              <input type="text" id="adminSubfolderInput" list="subfolderDatalist" placeholder="जैसे: भारत का भूगोल, नदियाँ और झीलें..." />
+              <datalist id="subfolderDatalist"></datalist>
+              <div class="chip-row" id="subfolderChips"></div>
+              <div class="hint" id="selectedPathPreview">पथ: Geography &rsaquo; ... &rsaquo; Part 1</div>
+            </div>
+          </div>
+
           <div class="form-row">
-            <label class="field-label" for="adminQuizTitle">Test Title</label>
-            <input type="text" id="adminQuizTitle" placeholder="e.g. Daily Mock Test #1" />
+            <label class="field-label" for="adminQuizTitle">3. पार्ट / टेस्ट का नाम (ऑटो Part 1, Part 2...)</label>
+            <input type="text" id="adminQuizTitle" placeholder="जैसे: Part 1" />
           </div>
 
           <div class="grid-2">
@@ -582,25 +865,31 @@
               <input type="number" id="adminQuizTimer" min="1" max="600" placeholder="Auto (40 sec/Q)" />
             </div>
           </div>
-          <div class="hint" id="timerCalcHint" style="margin-top:-6px;margin-bottom:12px;">
-            Auto rule: 45 Q = 30 min &bull; 100 Q = 66 min 40 sec &bull; Negative: -1/3
+          <div class="hint" style="margin-top:-6px;margin-bottom:12px;">
+            ऑटो टाइमर: 45 Q = 30 min &bull; 100 Q = 66 min 40 sec &bull; Negative: -1/3
           </div>
 
           <div class="form-row">
-            <label class="field-label" for="adminRawText">Paste Questions (100 ya jitne bhi hon)</label>
-            <textarea id="adminRawText" placeholder="1. Bharat ki rajdhani kya hai?&#10;A) Mumbai&#10;B) New Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Ans: B"></textarea>
+            <label class="field-label" for="adminRawText">4. सवाल पेस्ट करें (हिंदी या इंग्लिश — कोई भी सामान्य फॉर्मेट)</label>
+            <textarea id="adminRawText" placeholder="उदाहरण (सभी चलेंगे):&#10;1. भारत की राजधानी क्या है?&#10;क) मुंबई  ख) नई दिल्ली  ग) कोलकाता  घ) चेन्नई&#10;उत्तर: ख (या नई दिल्ली)&#10;&#10;2. Capital of India?&#10;A) Mumbai&#10;B) New Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Answer: B"></textarea>
+            <div class="hint">सपोर्ट: <b>A/B/C/D</b>, <b>क/ख/ग/घ</b>, <b>अ/ब/स/द</b>, <b>ए/बी/सी/डी</b> &bull; <b>Ans / Answer / उत्तर / सही उत्तर / उ.</b> &bull; उत्तर में सीधे ऑप्शन का नाम (जैसे <i>उत्तर: नई दिल्ली</i>) भी चलेगा &bull; <b>&#9989;</b> लगा ऑप्शन या नीचे की <b>उत्तरमाला / Answer Key</b> भी ऑटो रीड होगी!</div>
           </div>
 
           <div class="grid-2">
-            <button class="btn btn-secondary" id="previewParseBtn">Preview Questions</button>
-            <button class="btn btn-primary" id="publishQuizBtn">Publish Live</button>
+            <button class="btn btn-secondary" id="previewParseBtn">&#128269; Preview &amp; Check</button>
+            <button class="btn btn-primary" id="publishQuizBtn">&#128640; Publish Live</button>
           </div>
 
           <div id="parseSummaryBox" style="margin-top:12px;display:none;"></div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Manage Published Tests</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="font-size:15px;font-weight:700;">Manage Published Tests</h3>
+            <select id="adminFilterFolder" style="width:auto;min-width:150px;padding:6px 10px;font-size:12.5px;">
+              <option value="__ALL__">सभी फोल्डर</option>
+            </select>
+          </div>
           <div id="adminManageList"><p class="hint">Loading...</p></div>
         </div>
       </div>
@@ -610,13 +899,14 @@
   <!-- START TEST NAME MODAL -->
   <div class="modal-backdrop" id="startModal">
     <div class="modal-box">
+      <div class="quiz-path" id="startModalPath" style="margin-bottom:3px;"></div>
       <h3 id="startModalTitle">Start Quiz</h3>
       <p class="hint" id="startModalMeta" style="margin-bottom:12px;"></p>
       <div class="form-row">
-        <label class="field-label" for="studentNameInput">Aapka Naam (Leaderboard ke liye)</label>
-        <input type="text" id="studentNameInput" maxlength="40" placeholder="Apna naam likhein" />
+        <label class="field-label" for="studentNameInput">आपका नाम (Leaderboard के लिए)</label>
+        <input type="text" id="studentNameInput" maxlength="40" placeholder="अपना नाम लिखें" />
       </div>
-      <div class="hint">Rules: Correct <strong>+1</strong> &bull; Wrong <strong>-1/3 (-0.33)</strong> &bull; Time up hone par auto-submit hoga.</div>
+      <div class="hint">Rules: Correct <strong>+1</strong> &bull; Wrong <strong>-1/3 (-0.33)</strong> &bull; टाइम खत्म होने पर ऑटो-सबमिट होगा।</div>
       <div class="modal-actions">
         <button class="btn btn-secondary btn-sm" id="cancelStartBtn">Cancel</button>
         <button class="btn btn-primary btn-sm" id="confirmStartBtn">Begin Test</button>
@@ -627,11 +917,36 @@
   <!-- SUBMIT CONFIRM MODAL -->
   <div class="modal-backdrop" id="submitModal">
     <div class="modal-box">
-      <h3>Test Submit Karein?</h3>
+      <h3>टेस्ट सबमिट करें?</h3>
       <p id="submitModalText" style="font-size:14px;color:var(--muted);margin-top:4px;"></p>
       <div class="modal-actions">
         <button class="btn btn-secondary btn-sm" id="cancelSubmitBtn">Keep Solving</button>
         <button class="btn btn-success btn-sm" id="confirmSubmitBtn">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOVE / EDIT FOLDER MODAL (Admin) -->
+  <div class="modal-backdrop" id="moveModal">
+    <div class="modal-box">
+      <h3>फोल्डर / नाम बदलें</h3>
+      <p class="hint" style="margin-bottom:10px;">पुराने या किसी भी टेस्ट को Geography &rsaquo; विषय &rsaquo; Part में मूव करें (Leaderboard सुरक्षित रहेगा)।</p>
+      <div id="moveModalErr" class="alert alert-error" style="display:none;"></div>
+      <div class="form-row">
+        <label class="field-label" for="moveFolderInput">मुख्य फोल्डर (Subject)</label>
+        <input type="text" id="moveFolderInput" list="folderDatalist" />
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="moveSubfolderInput">विषय / टॉपिक (Sub-Folder)</label>
+        <input type="text" id="moveSubfolderInput" placeholder="जैसे: भारत का भूगोल" />
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="moveTitleInput">पार्ट / टेस्ट का नाम</label>
+        <input type="text" id="moveTitleInput" placeholder="जैसे: Part 1" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" id="cancelMoveBtn">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="confirmMoveBtn">Save Changes</button>
       </div>
     </div>
   </div>
@@ -647,6 +962,9 @@
     // =========================================================
 
     const SECONDS_PER_QUESTION = 40; // 45 Q = 30 min exact
+    const STARTER_FOLDERS = ['Geography', 'History', 'Polity', 'Science', 'Static GK', 'Economics', 'Current Affairs'];
+    const DEFAULT_FOLDER = 'General';
+    const DEFAULT_SUBFOLDER = 'Daily Tests';
 
     let sb = null;
     if (window.supabase && SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 15) {
@@ -655,8 +973,13 @@
       document.getElementById('configAlert').style.display = 'block';
     }
 
-    // State
+    // App State
     let quizzesCache = [];
+    let hasFolderColumns = true;
+    let homeMode = 'folders'; // 'folders' | 'latest'
+    let selectedFolder = null;
+    let selectedSubfolder = null;
+
     let pendingQuiz = null;
     let activeQuiz = null;
     let activeQuestions = [];
@@ -673,6 +996,13 @@
     let activeLbQuizId = null;
     let adminPass = '';
     let paletteOpen = false;
+    let moveTargetQuizId = null;
+
+    // Live editable parsed batch inside Admin Preview
+    let previewItems = []; // [{ label, q, A, B, C, D, ans, exp, rawAns }]
+    let previewErrors = [];
+    let lastParsedRaw = '';
+    let adminTitleManuallyEdited = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -721,6 +1051,30 @@
       return Math.abs(n) < 0.005 ? '0.00' : n.toFixed(2);
     }
 
+    function naturalSort(a, b) {
+      return String(a || '').localeCompare(String(b || ''), 'hi', { numeric: true, sensitivity: 'base' });
+    }
+
+    function normFolder(val, fallback) {
+      const t = String(val || '').trim();
+      return t || fallback;
+    }
+
+    function getFolderIcon(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('geo') || n.includes('भूगोल') || n.includes('ज्योग')) return '&#127757;';
+      if (n.includes('hist') || n.includes('इतिहास') || n.includes('हिस्ट')) return '&#128220;';
+      if (n.includes('pol') || n.includes('संविधान') || n.includes('राज')) return '&#9878;';
+      if (n.includes('sci') || n.includes('विज्ञान') || n.includes('phy') || n.includes('chem') || n.includes('bio')) return '&#128300;';
+      if (n.includes('eco') || n.includes('अर्थ')) return '&#128200;';
+      if (n.includes('curr') || n.includes('करंट') || n.includes('news')) return '&#128240;';
+      if (n.includes('rail') || n.includes('रेल')) return '&#128646;';
+      if (n.includes('math') || n.includes('गणित')) return '&#128290;';
+      if (n.includes('reason') || n.includes('रीज')) return '&#129504;';
+      if (n.includes('static') || n.includes('gk') || n.includes('जीके')) return '&#128218;';
+      return '&#128193;';
+    }
+
     function showView(viewId) {
       document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
       $(viewId).classList.add('active');
@@ -736,150 +1090,633 @@
     });
 
     // =========================================================
-    // PARSER (Supports exact sample format + Hindi/English)
+    // ULTRA-SMART BILINGUAL PARSER (Hindi + English + Any Format)
     // =========================================================
+    const HINDI_DIGIT_MAP = {
+      '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+      '५': '5', '६': '6', '७': '7', '८': '8', '९': '9'
+    };
+
+    const MARKER_MAP = {
+      'A': 'A', 'a': 'A', 'क': 'A', 'अ': 'A', 'ए': 'A', '1': 'A',
+      'B': 'B', 'b': 'B', 'ख': 'B', 'ब': 'B', 'बी': 'B', '2': 'B',
+      'C': 'C', 'c': 'C', 'ग': 'C', 'स': 'C', 'सी': 'C', '3': 'C',
+      'D': 'D', 'd': 'D', 'घ': 'D', 'द': 'D', 'डी': 'D', '4': 'D'
+    };
+
+    const FAMILY_MARKERS = {
+      LATIN: ['A', 'B', 'C', 'D'],
+      KA: ['क', 'ख', 'ग', 'घ'],
+      AA: ['अ', 'ब', 'स', 'द'],
+      ENG_HI: ['ए', 'बी', 'सी', 'डी']
+    };
+
+    function toAsciiDigits(str) {
+      return String(str || '').replace(/[०-९]/g, (d) => HINDI_DIGIT_MAP[d] || d);
+    }
+
+    function markerFamily(ch) {
+      if ('AaBbCcDd'.includes(ch)) return 'LATIN';
+      if ('कखगघ'.includes(ch)) return 'KA';
+      if ('अबसद'.includes(ch)) return 'AA';
+      if ('एबीसीडी'.includes(ch)) return 'ENG_HI';
+      return 'OTHER';
+    }
+
+    function stripDecor(s) {
+      let out = String(s || '')
+        .replace(/[\uFEFF\u200B\u200E\u200F\u2060]/g, '')
+        .replace(/\u00A0/g, ' ');
+      out = out.replace(/^(?:👉|✅|✔|✓|☑|❓|❔|📌|📍|🔹|🔸|▪|▫|•|●|○|★|☆|▶|➤|➡|📝|📖|💡|🎯|🔥|⭐|➖|–|—|-|\s)+/u, '');
+      out = out.replace(/\*\*/g, '').replace(/__/g, '');
+      return out.trim();
+    }
+
+    function normCmp(s) {
+      return toAsciiDigits(String(s || '').toLowerCase())
+        .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
+        .replace(/(?:✅|✔|✓|☑|👉)/gu, ' ')
+        .replace(/[`*_~"'‘’“”.,;:!?()\[\]{}\-–—|/\\।०]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normCompact(s) {
+      return normCmp(s).replace(/\s+/g, '');
+    }
+
+    function bigramSim(a, b) {
+      const x = normCompact(a);
+      const y = normCompact(b);
+      if (!x || !y) return 0;
+      if (x === y) return 1;
+      if (x.length < 2 || y.length < 2) return 0;
+      const bx = new Set();
+      const by = new Set();
+      for (let i = 0; i < x.length - 1; i++) bx.add(x.slice(i, i + 2));
+      for (let i = 0; i < y.length - 1; i++) by.add(y.slice(i, i + 2));
+      let inter = 0;
+      bx.forEach((g) => { if (by.has(g)) inter++; });
+      return (2 * inter) / (bx.size + by.size);
+    }
+
+    function cleanInlineCorrect(text) {
+      let t = String(text || '').trim();
+      let isCorrect = false;
+      const tagRe = /(?:\s*(?:✅|✔|✓|☑|\(\s*(?:correct|right|ans|सही|सही\s*उत्तर|सही\s*जवाब)\s*\)|\[\s*(?:correct|right|ans|सही|सही\s*उत्तर)\s*\]))+$/iu;
+      if (tagRe.test(t)) {
+        isCorrect = true;
+        t = t.replace(tagRe, '').trim();
+      }
+      if (/\s*\*$/.test(t) && (t.match(/\*/g) || []).length === 1 && !/\d\s*\*\s*\d/.test(t)) {
+        isCorrect = true;
+        t = t.replace(/\s*\*$/, '').trim();
+      }
+      return { text: t, isCorrect };
+    }
+
+    const ANS_PREFIX_RE = /^(?:correct\s*(?:ans(?:wer)?|opt(?:ion)?)|right\s*(?:ans(?:wer)?|opt(?:ion)?)|sahi\s*(?:uttar|jawab|ans(?:wer)?|opt(?:ion)?|vikalp)|ans(?:wer)?|answr|uttar|utter|jawab|सही\s*(?:उत्तर|उतर|जवाब|विकल्प|आंसर|ऑप्शन)|उत्तर|उतर|जवाब|आंसर|अंस|करेक्ट\s*आंसर|सही\s*उ\.?|उ(?=[.\-–—०:]))(?=$|[\s:.,;=\-–—→=>।०(])\s*(?:[:=→=>\-–—.०|]+\s*|is\s+|है\s*|हैं\s*)*(.*)$/i;
+
+    const OPT_STRICT_START_RE = /^(\*?\s*)?(?:[(\[]\s*([A-Da-dकखगघअबसद]|ए|बी|सी|डी)\s*[)\]]|([A-Da-dकखगघअबसद]|ए|बी|सी|डी)\s*[)\].:।०])\s*(.+)$/;
+    const OPT_DASH_RE = /^([A-Da-d])\s+[\-–—]\s+(.+)$/;
+
+    const EXP_PREFIX_RE = /^(?:exp(?:lanation|lain)?|note|sol(?:ution)?|hint|desc(?:ription)?|reason|vyakhya|व्याख्या|स्पष्टीकरण|विवरण|नोट|हल|विशेष|तथ्य|संदर्भ|उत्तर\s*व्याख्या)\s*(?:[:=\-–—.।०|]+\s*)(.*)$/i;
+
+    const Q_PREFIX_NUM_RE = /^(?:question|ques|que|q\.?\s*no\.?|q\.?|प्र\.?\s*सं\.?|प्रश्न\s*संख्या|प्रश्न\s*सं\.?|प्रश्न|प्र०|प्र\.|प्र)\s*[.\-:–—]?\s*([0-9०-९]{1,4})\s*(?:[.\)\-:–—।]\s*|\s+)(?![0-9०-९])(.+)$/i;
+    const Q_BARE_NUM_RE = /^(?:\(\s*([0-9०-९]{1,4})\s*\)\s*|([0-9०-९]{1,4})\s*[.\)\-:–—।]\s*)(?![0-9०-९])(.+)$/;
+    const Q_UNNUM_RE = /^(?:question|ques|que|q|प्रश्न|प्र)\s*[.:\-–—०]+\s*(.+)$/i;
+
+    const ANS_KEY_HDR_RE = /^\s*(?:answer\s*key|ans\.?\s*key|उत्तर\s*माला|उत्तरमाला|उत्तर\s*कुंजी|सही\s*उत्तर\s*सूची)(?=$|[\s:.,;=\-–—।])/i;
+    const TRAIL_ANS_RE = /\s*[|\-;]?\s*(?:ans(?:wer)?|correct\s*ans(?:wer)?|sahi\s*uttar|उत्तर|सही\s*उत्तर|सही\s*जवाब)\s*[:=\-–—.]+\s*(.+)$/i;
+
+    function matchQStart(ln) {
+      let m = ln.match(Q_PREFIX_NUM_RE);
+      if (m) return { num: toAsciiDigits(m[1]), body: m[2].trim() };
+      m = ln.match(Q_BARE_NUM_RE);
+      if (m) return { num: toAsciiDigits(m[1] || m[2]), body: m[3].trim() };
+      return null;
+    }
+
+    function escRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function splitInlineOptions(line, currentOpts) {
+      const expectedOrder = ['A', 'B', 'C', 'D'];
+      let bestParts = null;
+
+      for (const fam of Object.keys(FAMILY_MARKERS)) {
+        const markers = FAMILY_MARKERS[fam];
+        const joined = markers.map(escRegex).join('|');
+        const pat = new RegExp(`(?:^|[\\s|;])(?:[(\\[]\\s*(${joined})\\s*[)\\]]|(${joined})\\s*[)\\].:।])(?=\\s|\\S)`, 'gi');
+        const matches = [];
+        let m;
+        while ((m = pat.exec(line)) !== null) {
+          const rawMk = m[1] || m[2];
+          const mk = fam === 'LATIN' ? rawMk.toUpperCase() : rawMk;
+          const key = MARKER_MAP[mk];
+          if (!key) continue;
+          const ch0 = line[m.index];
+          const tokenStart = (ch0 === ' ' || ch0 === '\t' || ch0 === '|' || ch0 === ';') ? m.index + 1 : m.index;
+          if (fam === 'ENG_HI' && m[0].includes('.') && !/[):(\[]/.test(m[0])) continue;
+          matches.push({ ts: tokenStart, te: m.index + m[0].length, key });
+        }
+        if (matches.length < 2) continue;
+
+        const filtered = [];
+        let lastIdx = -1;
+        for (const item of matches) {
+          const idx = expectedOrder.indexOf(item.key);
+          if (currentOpts[item.key]) continue;
+          if (idx > lastIdx) {
+            filtered.push(item);
+            lastIdx = idx;
+          }
+        }
+        if (filtered.length >= 2) {
+          const keys = filtered.map((f) => f.key);
+          const curCount = Object.keys(currentOpts).length;
+          const startsAtA = keys.join(',') === expectedOrder.slice(0, keys.length).join(',');
+          const continuesOrder = curCount > 0 && expectedOrder.indexOf(keys[0]) === curCount;
+          if (startsAtA || continuesOrder) {
+            bestParts = filtered;
+            break;
+          }
+        }
+      }
+
+      if (!bestParts) return null;
+      const prefix = line.slice(0, bestParts[0].ts).trim();
+      const opts = [];
+      for (let i = 0; i < bestParts.length; i++) {
+        const endPos = i + 1 < bestParts.length ? bestParts[i + 1].ts : line.length;
+        let val = line.slice(bestParts[i].te, endPos).trim();
+        val = val.replace(/[|\s;,]+$/, '').trim();
+        opts.push({ key: bestParts[i].key, val });
+      }
+      return { prefix, opts };
+    }
+
+    function resolveAnswer(rawVal, opts) {
+      if (!rawVal) return null;
+      let val = stripDecor(rawVal);
+      val = val.replace(/^(?:is|है|हैं|:|=|-|–|—|→|=>|\.)+\s*/i, '').trim();
+
+      const valSplitRe = /\s*(?:\|\s*|;\s*|\(\s*(?:व्याख्या|note|exp|क्योंकि|because)(?=$|[\s:.,;=\-–—)])|-\s*(?:व्याख्या|note|exp)(?=$|[\s:.,;=\-–—]))/i;
+      let valHead = val.split(valSplitRe)[0].trim();
+      if (!valHead) valHead = val;
+      valHead = valHead.replace(/(?:\s|✅|✔|✓|☑|।|\.)+$/gu, '').trim();
+      if (!valHead) return null;
+
+      // Stage 1A: Option / विकल्प / ऑप्शन + marker
+      const mOptKw = valHead.match(/^(?:option|opt\.?|choice|विकल्प|ऑप्शन|आप्शन|नंबर|no\.?)\s*[:=\-–—.]?\s*[(\[]?\s*(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी|[1-4१-४])\s*[)\].:।]?(?:\s+.*)?$/i);
+      if (mOptKw) {
+        const ch = toAsciiDigits(mOptKw[1]).toUpperCase();
+        if (MARKER_MAP[ch]) return MARKER_MAP[ch];
+      }
+
+      // Stage 1B: Standalone marker like B, (B), [ख], ग), अ., बी
+      const mSingle = valHead.match(/^[(\[]?\s*(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी)\s*[)\].:।]?$/i);
+      if (mSingle) {
+        const rawM = mSingle[1];
+        const mk = markerFamily(rawM) === 'LATIN' ? rawM.toUpperCase() : rawM;
+        if (MARKER_MAP[mk]) return MARKER_MAP[mk];
+      }
+
+      // Stage 1C: Marker followed by clear delimiter + text (e.g. "(B) New Delhi", "ख) डॉ. अंबेडकर", "B - दिल्ली")
+      const mPref = valHead.match(/^(?:[(\[]\s*(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी)\s*[)\]]|(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी)\s*[)\].:।\-–—])\s*(.+)$/i);
+      if (mPref) {
+        const rawM = mPref[1] || mPref[2];
+        const mk = markerFamily(rawM) === 'LATIN' ? rawM.toUpperCase() : rawM;
+        const fullNC = normCompact(valHead);
+        const exactFull = ['A', 'B', 'C', 'D'].filter((k) => opts[k] && normCompact(opts[k]) === fullNC);
+        if (exactFull.length === 1) return exactFull[0];
+        if (MARKER_MAP[mk]) return MARKER_MAP[mk];
+      }
+
+      // Stage 2: Match answer TEXT directly against Options A/B/C/D BEFORE numeric 1-4 fallback
+      const nv = normCmp(valHead);
+      const nc = nv.replace(/\s+/g, '');
+      if (nc && opts && Object.keys(opts).length > 0) {
+        const exact = ['A', 'B', 'C', 'D'].filter((k) => opts[k] && normCompact(opts[k]) === nc);
+        if (exact.length === 1) return exact[0];
+
+        const mSp = valHead.match(/^(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी)\s+(.+)$/i);
+        if (mSp) {
+          const rawM = mSp[1];
+          const mk = MARKER_MAP[markerFamily(rawM) === 'LATIN' ? rawM.toUpperCase() : rawM];
+          if (mk && opts[mk] && (normCompact(opts[mk]) === normCompact(mSp[2]) || bigramSim(opts[mk], mSp[2]) >= 0.72)) {
+            return mk;
+          }
+        }
+
+        const cont = ['A', 'B', 'C', 'D']
+          .filter((k) => opts[k] && normCompact(opts[k]).length >= 2 && nc.includes(normCompact(opts[k])))
+          .map((k) => ({ len: normCompact(opts[k]).length, k }))
+          .sort((a, b) => b.len - a.len);
+        if (cont.length === 1 || (cont.length >= 2 && cont[0].len > cont[1].len)) {
+          return cont[0].k;
+        }
+
+        if (nc.length >= 3) {
+          const sub = ['A', 'B', 'C', 'D'].filter((k) => opts[k] && normCompact(opts[k]).includes(nc));
+          if (sub.length === 1) return sub[0];
+        }
+
+        const sims = ['A', 'B', 'C', 'D']
+          .filter((k) => opts[k])
+          .map((k) => ({ score: bigramSim(opts[k], valHead), k }))
+          .sort((a, b) => b.score - a.score);
+        if (sims.length > 0 && sims[0].score >= 0.72 && (sims.length === 1 || sims[0].score - sims[1].score >= 0.12)) {
+          return sims[0].k;
+        }
+      }
+
+      // Stage 3: Standalone numeric 1-4 / १-४ or 1st-4th
+      const valNum = toAsciiDigits(valHead);
+      const mNum = valNum.match(/^[(\[]?\s*([1-4])\s*(?:st|nd|rd|th)?\s*[)\].:।]?$/i);
+      if (mNum && MARKER_MAP[mNum[1]]) {
+        return MARKER_MAP[mNum[1]];
+      }
+
+      return null;
+    }
+
     function parseBulkQuestions(raw) {
-      const text = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+      const text = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
       const lines = text.split('\n');
 
-      const qStartRe = /^(?:Q\.?\s*)?(\d+)\s*[\.\)\-:–]\s*(.+)$/i;
-      const ansRe = /^(?:ans(?:wer)?|correct(?:\s+ans(?:wer)?)?|sahi\s+uttar|उत्तर|सही\s+उत्तर)\s*[:=\-–]?\s*[\(\[]?\s*([A-D])(?:[\)\]\.\-–:].*|\s.*)?$/i;
-      const optRe = /^[\(\[]?\s*([A-D])\s*[\)\]\.:]\s*(.+)$/i;
-      const skipAfterAnsRe = /^(?:exp(?:lanation)?|note|vyakhya|व्याख्या)\s*[:\-–]/i;
+      // Check bottom Answer Key / उत्तरमाला section
+      const keyMap = {};
+      let keyHeaderIdx = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (ANS_KEY_HDR_RE.test(stripDecor(lines[i]))) {
+          keyHeaderIdx = i;
+          break;
+        }
+      }
+
+      let bodyLines = lines;
+      if (keyHeaderIdx !== -1) {
+        const firstRest = stripDecor(lines[keyHeaderIdx]).replace(ANS_KEY_HDR_RE, '');
+        const keyText = [firstRest, ...lines.slice(keyHeaderIdx + 1).map(stripDecor)].join(' ');
+        bodyLines = lines.slice(0, keyHeaderIdx);
+        const keyPairRe = /([0-9०-९]{1,4})\s*[.\-:–—)\s]\s*[(\[]?\s*(A|B|C|D|a|b|c|d|क|ख|ग|घ|अ|ब|स|द|ए|बी|सी|डी|[1-4१-४])\s*[)\]]?/gi;
+        let km;
+        while ((km = keyPairRe.exec(keyText)) !== null) {
+          const qnum = toAsciiDigits(km[1]);
+          const rawM = km[2];
+          const mk = markerFamily(rawM) === 'LATIN' ? rawM.toUpperCase() : toAsciiDigits(rawM);
+          if (MARKER_MAP[mk]) keyMap[qnum] = MARKER_MAP[mk];
+        }
+      }
 
       const blocks = [];
       let cur = null;
+      let waitingAns = false;
+      let inExp = false;
 
       const pushCur = () => {
-        if (cur) {
-          blocks.push(cur);
-          cur = null;
-        }
+        if (cur) blocks.push(cur);
+        cur = null;
+        waitingAns = false;
+        inExp = false;
       };
 
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
+      const ensureCur = (numLabel, qText) => {
+        cur = {
+          num: numLabel || null,
+          label: numLabel ? `Q${numLabel}` : `Q${blocks.length + 1}`,
+          q: qText || '',
+          opts: {},
+          ans: null,
+          rawAns: '',
+          inlineAns: null,
+          exp: '',
+          lastOpt: null
+        };
+      };
 
-        const qMatch = line.match(qStartRe);
-        if (qMatch) {
-          pushCur();
-          cur = {
-            label: `Q${qMatch[1]}`,
-            q: qMatch[2].trim(),
-            opts: {},
-            ans: null,
-            lastOpt: null
-          };
-          continue;
+      const applyInlineOpts = (inline) => {
+        if (inline.prefix) {
+          if (cur.lastOpt) cur.opts[cur.lastOpt] += '\n' + inline.prefix;
+          else cur.q = (cur.q + '\n' + inline.prefix).trim();
         }
+        inline.opts.forEach((entry, idxO) => {
+          let val = entry.val;
+          if (idxO === inline.opts.length - 1) {
+            const tr = val.match(TRAIL_ANS_RE);
+            if (tr) {
+              const tempOpts = Object.assign({}, cur.opts);
+              tempOpts[entry.key] = val.slice(0, tr.index).trim();
+              const res = resolveAnswer(tr[1], tempOpts);
+              if (res) cur.ans = res;
+              else cur.rawAns = tr[1].trim();
+              val = val.slice(0, tr.index).trim();
+            }
+          }
+          const cl = cleanInlineCorrect(val);
+          cur.opts[entry.key] = cl.text;
+          if (cl.isCorrect) cur.inlineAns = entry.key;
+          cur.lastOpt = entry.key;
+        });
+      };
 
-        if (cur) {
-          const ansMatch = line.match(ansRe);
-          if (ansMatch) {
-            cur.ans = ansMatch[1].toUpperCase();
+      for (let i = 0; i < bodyLines.length; i++) {
+        const ln = stripDecor(bodyLines[i]);
+        if (!ln) continue;
+
+        // 1. Waiting for answer on next line after bare "Ans:" / "उत्तर:"
+        if (cur && waitingAns) {
+          if (!matchQStart(ln)) {
+            const res = resolveAnswer(ln, cur.opts);
+            if (res) cur.ans = res;
+            else cur.rawAns = ln;
+            waitingAns = false;
             cur.lastOpt = null;
             continue;
           }
+          waitingAns = false;
+        }
 
-          if (cur.ans) {
-            if (skipAfterAnsRe.test(line)) continue;
-            pushCur();
-            cur = { label: `Q${blocks.length + 1}`, q: line, opts: {}, ans: null, lastOpt: null };
-            continue;
-          }
-
-          const optMatch = line.match(optRe);
-          if (optMatch) {
-            const key = optMatch[1].toUpperCase();
-            if (!cur.opts[key]) {
-              cur.opts[key] = optMatch[2].trim();
-              cur.lastOpt = key;
+        // 2. Answer line check (never leak unrecognized "Ans: ..." into Option D)
+        const isOptLike = OPT_STRICT_START_RE.test(ln) || OPT_DASH_RE.test(ln);
+        if (cur && (Object.keys(cur.opts).length >= 2 || !isOptLike)) {
+          const am = ln.match(ANS_PREFIX_RE);
+          if (am && (Object.keys(cur.opts).length > 0 || cur.q)) {
+            const rest = (am[1] || '').trim();
+            if (!rest) {
+              waitingAns = true;
+              cur.lastOpt = null;
               continue;
             }
+            const res = resolveAnswer(rest, cur.opts);
+            if (res) cur.ans = res;
+            else cur.rawAns = rest;
+            cur.lastOpt = null;
+            inExp = false;
+            continue;
           }
+        }
 
-          if (cur.lastOpt) {
-            cur.opts[cur.lastOpt] += '\n' + line;
-          } else {
-            cur.q += '\n' + line;
+        // 3. Explanation line
+        if (cur && (cur.ans || cur.rawAns || cur.inlineAns || Object.keys(cur.opts).length >= 4)) {
+          const em = ln.match(EXP_PREFIX_RE);
+          if (em) {
+            const et = (em[1] || '').trim();
+            cur.exp = cur.exp ? (cur.exp + '\n' + et).trim() : et;
+            inExp = true;
+            cur.lastOpt = null;
+            continue;
           }
+        }
+
+        // 4. Numbered question start
+        const qm = matchQStart(ln);
+        if (qm) {
+          pushCur();
+          ensureCur(qm.num, '');
+          const inl = splitInlineOptions(qm.body, cur.opts);
+          if (inl && inl.prefix) {
+            cur.q = inl.prefix;
+            applyInlineOpts({ prefix: '', opts: inl.opts });
+          } else {
+            cur.q = qm.body;
+          }
+          continue;
+        }
+
+        // 5. Unnumbered question prefix (Q:, प्रश्न:)
+        const qum = ln.match(Q_UNNUM_RE);
+        if (qum && (!cur || cur.ans || cur.rawAns || Object.keys(cur.opts).length >= 4)) {
+          pushCur();
+          ensureCur(null, '');
+          const qbody = qum[1].trim();
+          const inl = splitInlineOptions(qbody, cur.opts);
+          if (inl && inl.prefix) {
+            cur.q = inl.prefix;
+            applyInlineOpts({ prefix: '', opts: inl.opts });
+          } else {
+            cur.q = qbody;
+          }
+          continue;
+        }
+
+        // 6. After explicit Ans line (or full 4 opts + inlineAns), start new unnumbered question
+        if (cur && (cur.ans || cur.rawAns || (cur.inlineAns && Object.keys(cur.opts).length >= 4))) {
+          if (!isOptLike) {
+            if (inExp && !ln.includes('?') && !ln.includes('？')) {
+              cur.exp = (cur.exp + '\n' + ln).trim();
+              continue;
+            }
+            pushCur();
+            ensureCur(null, '');
+            const inl = splitInlineOptions(ln, cur.opts);
+            if (inl && inl.prefix) {
+              cur.q = inl.prefix;
+              applyInlineOpts({ prefix: '', opts: inl.opts });
+            } else {
+              cur.q = ln;
+            }
+            continue;
+          }
+        }
+
+        // 7. No current block yet
+        if (!cur) {
+          ensureCur(null, '');
+          const inl = splitInlineOptions(ln, cur.opts);
+          if (inl && inl.prefix) {
+            cur.q = inl.prefix;
+            applyInlineOpts({ prefix: '', opts: inl.opts });
+          } else {
+            cur.q = ln;
+          }
+          continue;
+        }
+
+        // 8. Inline multiple options on same line
+        const inl = splitInlineOptions(ln, cur.opts);
+        if (inl) {
+          applyInlineOpts(inl);
+          continue;
+        }
+
+        // 9. Single option line
+        let om = ln.match(OPT_STRICT_START_RE);
+        let leadStar = false;
+        let rawMk = null;
+        let optVal = '';
+        if (om) {
+          leadStar = Boolean(om[1] && om[1].includes('*'));
+          rawMk = om[2] || om[3];
+          optVal = om[4].trim();
         } else {
-          cur = { label: `Q${blocks.length + 1}`, q: line, opts: {}, ans: null, lastOpt: null };
+          om = ln.match(OPT_DASH_RE);
+          if (om) {
+            rawMk = om[1];
+            optVal = om[2].trim();
+          }
+        }
+
+        if (rawMk) {
+          const mk = markerFamily(rawMk) === 'LATIN' ? rawMk.toUpperCase() : rawMk;
+          const key = MARKER_MAP[mk];
+          if (key && !cur.opts[key]) {
+            const tr = optVal.match(TRAIL_ANS_RE);
+            if (tr) {
+              const tempOpts = Object.assign({}, cur.opts);
+              tempOpts[key] = optVal.slice(0, tr.index).trim();
+              const res = resolveAnswer(tr[1], tempOpts);
+              if (res) cur.ans = res;
+              else cur.rawAns = tr[1].trim();
+              optVal = optVal.slice(0, tr.index).trim();
+            }
+            const cl = cleanInlineCorrect(optVal);
+            cur.opts[key] = cl.text;
+            if (cl.isCorrect || leadStar) cur.inlineAns = key;
+            cur.lastOpt = key;
+            continue;
+          }
+        }
+
+        // 10. Multi-line continuation
+        if (cur.lastOpt) {
+          cur.opts[cur.lastOpt] += '\n' + ln;
+        } else {
+          cur.q = (cur.q + '\n' + ln).trim();
         }
       }
+
       pushCur();
 
-      const valid = [];
+      const items = [];
       const errors = [];
 
       blocks.forEach((b, idx) => {
-        const tag = b.label || `Q${idx + 1}`;
-        const missing = [];
-        if (!b.q) missing.push('Question text');
-        ['A', 'B', 'C', 'D'].forEach((k) => {
-          if (!b.opts[k]) missing.push(`Option ${k}`);
-        });
-        if (!b.ans || !['A', 'B', 'C', 'D'].includes(b.ans)) missing.push('Valid Ans (A-D)');
-
-        if (missing.length > 0) {
-          errors.push(`${tag}: Missing ${missing.join(', ')}`);
-        } else {
-          valid.push({
-            q: b.q,
+        const finalAns = b.ans || b.inlineAns || (b.num ? keyMap[b.num] : null) || keyMap[String(idx + 1)] || null;
+        const missingOpts = ['A', 'B', 'C', 'D'].filter((k) => !b.opts[k]);
+        if (b.q.trim() && missingOpts.length === 0) {
+          items.push({
+            label: b.label || `Q${idx + 1}`,
+            q: b.q.trim(),
             A: b.opts.A,
             B: b.opts.B,
             C: b.opts.C,
             D: b.opts.D,
-            ans: b.ans
+            ans: (finalAns && ['A', 'B', 'C', 'D'].includes(finalAns)) ? finalAns : null,
+            exp: b.exp ? b.exp.trim() : '',
+            rawAns: b.rawAns || ''
           });
+        } else {
+          const miss = [];
+          if (!b.q.trim()) miss.push('Question');
+          if (missingOpts.length > 0) miss.push(`Option ${missingOpts.join('/')}`);
+          if (!finalAns) miss.push('Answer');
+          errors.push(`${b.label || 'Q' + (idx + 1)}: Missing ${miss.join(', ')}`);
         }
       });
 
-      return { valid, errors };
+      return { items, errors };
     }
 
     // =========================================================
-    // HOME & QUIZ LOADING
+    // DATA LOADING (Graceful fallback if Folder SQL not run yet)
     // =========================================================
+    function enrichQuizRow(q) {
+      return {
+        id: q.id,
+        folder_name: normFolder(q.folder_name, DEFAULT_FOLDER),
+        subfolder_name: normFolder(q.subfolder_name, DEFAULT_SUBFOLDER),
+        title: q.title || 'Untitled Test',
+        quiz_date: q.quiz_date,
+        duration_seconds: q.duration_seconds,
+        question_count: q.question_count,
+        created_at: q.created_at
+      };
+    }
+
     async function loadQuizzes() {
       const box = $('quizListContainer');
       const errBox = $('homeError');
+      const schemaBanner = $('homeSchemaBanner');
       errBox.style.display = 'none';
 
       if (!sb) {
-        box.innerHTML = '<div class="card empty-state">Supabase library load nahi hui. Internet connection check karke refresh karein.</div>';
+        box.innerHTML = '<div class="card empty-state">Supabase लोड नहीं हो सका। इंटरनेट चेक करके रिफ्रेश करें।</div>';
         return;
       }
 
-      box.innerHTML = '<div class="card empty-state">Tests load ho rahe hain...</div>';
+      box.innerHTML = '<div class="card empty-state">टेस्ट लोड हो रहे हैं...</div>';
 
-      const { data, error } = await sb
+      let { data, error } = await sb
         .from('daily_quizzes')
-        .select('id, title, quiz_date, duration_seconds, question_count, created_at')
+        .select('id, folder_name, subfolder_name, title, quiz_date, duration_seconds, question_count, created_at')
         .order('quiz_date', { ascending: false })
         .order('id', { ascending: false })
-        .limit(100);
+        .limit(500);
+
+      if (error && (error.code === '42703' || /folder_name|subfolder_name|does not exist/i.test(error.message || ''))) {
+        hasFolderColumns = false;
+        schemaBanner.style.display = 'block';
+        schemaBanner.innerHTML = 'फोल्डर (Subject &rsaquo; Topic) फीचर चालू करने के लिए Supabase SQL Editor में नया <strong>Folder Update SQL</strong> एक बार Run करें। अभी आपके पुराने टेस्ट नीचे दिख रहे हैं।';
+        const fallback = await sb
+          .from('daily_quizzes')
+          .select('id, title, quiz_date, duration_seconds, question_count, created_at')
+          .order('quiz_date', { ascending: false })
+          .order('id', { ascending: false })
+          .limit(500);
+        data = fallback.data;
+        error = fallback.error;
+      } else if (!error) {
+        hasFolderColumns = true;
+        schemaBanner.style.display = 'none';
+      }
 
       if (error) {
-        errBox.textContent = 'Tests load karne mein error: ' + error.message;
+        errBox.textContent = 'टेस्ट लोड करने में एरर: ' + error.message;
         errBox.style.display = 'block';
         box.innerHTML = '';
         return;
       }
 
-      quizzesCache = data || [];
-      renderAdminManageList();
+      quizzesCache = (data || []).map(enrichQuizRow);
 
-      if (quizzesCache.length === 0) {
-        box.innerHTML = '<div class="card empty-state">Abhi koi test published nahi hai.<br/>Admin panel se aaj ka test post karein.</div>';
-        return;
+      if (selectedFolder && !quizzesCache.some((q) => q.folder_name === selectedFolder)) {
+        selectedFolder = null;
+        selectedSubfolder = null;
+      }
+      if (selectedFolder && selectedSubfolder && !quizzesCache.some((q) => q.folder_name === selectedFolder && q.subfolder_name === selectedSubfolder)) {
+        selectedSubfolder = null;
       }
 
-      box.innerHTML = quizzesCache.map((q, i) => `
-        <div class="card quiz-item ${i === 0 ? 'latest' : ''}">
+      renderHome();
+      syncAdminFolderControls();
+      renderAdminManageList();
+    }
+
+    // =========================================================
+    // HOME RENDERING (Folders → Topics → Parts + Latest View)
+    // =========================================================
+    function setHomeMode(mode) {
+      homeMode = mode;
+      $('modeFoldersBtn').classList.toggle('active', mode === 'folders');
+      $('modeLatestBtn').classList.toggle('active', mode === 'latest');
+      renderHome();
+    }
+
+    $('modeFoldersBtn').addEventListener('click', () => setHomeMode('folders'));
+    $('modeLatestBtn').addEventListener('click', () => setHomeMode('latest'));
+
+    function renderQuizCardHtml(q, showPath, highlightLatest) {
+      const pathHtml = showPath
+        ? `<div class="quiz-path">${esc(q.folder_name)} &rsaquo; ${esc(q.subfolder_name)}</div>`
+        : '';
+      return `
+        <div class="card quiz-item ${highlightLatest ? 'latest' : ''}">
+          ${pathHtml}
           <div class="quiz-meta">
-            ${i === 0 ? '<span class="badge">Latest</span>' : ''}
+            ${highlightLatest ? '<span class="badge">Latest</span>' : ''}
             <span class="badge badge-muted">${esc(formatDisplayDate(q.quiz_date))}</span>
             <span class="badge badge-success">${q.question_count} Qs</span>
             <span class="badge badge-warn">${esc(formatDurationText(q.duration_seconds))}</span>
@@ -891,14 +1728,149 @@
             <button class="btn btn-secondary btn-sm" data-lb-id="${q.id}">&#127942; Leaderboard</button>
           </div>
         </div>
-      `).join('');
+      `;
+    }
 
-      box.querySelectorAll('[data-start-id]').forEach((btn) => {
+    function bindQuizCardButtons(container) {
+      container.querySelectorAll('[data-start-id]').forEach((btn) => {
         btn.addEventListener('click', () => openStartModal(Number(btn.dataset.startId)));
       });
-      box.querySelectorAll('[data-lb-id]').forEach((btn) => {
+      container.querySelectorAll('[data-lb-id]').forEach((btn) => {
         btn.addEventListener('click', () => openLeaderboard(Number(btn.dataset.lbId)));
       });
+    }
+
+    function renderHome() {
+      const box = $('quizListContainer');
+      const bc = $('folderBreadcrumb');
+      const heading = $('homeSectionHeading');
+
+      if (!sb) return;
+
+      if (quizzesCache.length === 0) {
+        bc.style.display = 'none';
+        heading.textContent = homeMode === 'folders' ? 'विषय (Folders)' : 'सभी टेस्ट';
+        box.innerHTML = '<div class="card empty-state">अभी कोई टेस्ट पब्लिश नहीं है।<br/>Admin पैनल से अपना पहला टेस्ट अपलोड करें।</div>';
+        return;
+      }
+
+      if (homeMode === 'latest') {
+        bc.style.display = 'none';
+        heading.textContent = `सभी ताज़ा टेस्ट (${quizzesCache.length})`;
+        box.innerHTML = quizzesCache.map((q, i) => renderQuizCardHtml(q, true, i === 0)).join('');
+        bindQuizCardButtons(box);
+        return;
+      }
+
+      if (!selectedFolder) {
+        bc.style.display = 'none';
+        heading.textContent = 'विषय चुनें (Main Folders)';
+        const folderMap = new Map();
+        quizzesCache.forEach((q) => {
+          if (!folderMap.has(q.folder_name)) {
+            folderMap.set(q.folder_name, { name: q.folder_name, topics: new Set(), parts: 0, totalQs: 0 });
+          }
+          const f = folderMap.get(q.folder_name);
+          f.topics.add(q.subfolder_name);
+          f.parts++;
+          f.totalQs += Number(q.question_count || 0);
+        });
+        const folders = Array.from(folderMap.values()).sort((a, b) => naturalSort(a.name, b.name));
+
+        box.innerHTML = `<div class="folder-grid">` +
+          folders.map((f) => `
+            <button type="button" class="folder-card" data-open-folder="${esc(f.name)}">
+              <div class="folder-icon-wrap">${getFolderIcon(f.name)}</div>
+              <div class="folder-name">${esc(f.name)}</div>
+              <div class="folder-sub">${f.topics.size} विषय &bull; ${f.parts} पार्ट (${f.totalQs} Q)</div>
+            </button>
+          `).join('') +
+          `</div>`;
+
+        box.querySelectorAll('[data-open-folder]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedFolder = btn.dataset.openFolder;
+            selectedSubfolder = null;
+            renderHome();
+          });
+        });
+        return;
+      }
+
+      if (!selectedSubfolder) {
+        heading.textContent = `${selectedFolder} — विषय चुनें`;
+        bc.style.display = 'flex';
+        bc.innerHTML = `
+          <button type="button" class="crumb" id="bcHome">&#128193; सभी विषय</button>
+          <span class="crumb-sep">&rsaquo;</span>
+          <span class="crumb current">${esc(selectedFolder)}</span>
+        `;
+        $('bcHome').addEventListener('click', () => { selectedFolder = null; selectedSubfolder = null; renderHome(); });
+
+        const topicMap = new Map();
+        quizzesCache
+          .filter((q) => q.folder_name === selectedFolder)
+          .forEach((q) => {
+            if (!topicMap.has(q.subfolder_name)) {
+              topicMap.set(q.subfolder_name, { name: q.subfolder_name, parts: 0, totalQs: 0 });
+            }
+            const t = topicMap.get(q.subfolder_name);
+            t.parts++;
+            t.totalQs += Number(q.question_count || 0);
+          });
+        const topics = Array.from(topicMap.values()).sort((a, b) => naturalSort(a.name, b.name));
+
+        box.innerHTML = `<div class="topic-list">` +
+          topics.map((t) => `
+            <button type="button" class="folder-card topic" data-open-topic="${esc(t.name)}">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <div class="folder-icon-wrap topic-ico">&#128194;</div>
+                <div style="min-width:0;">
+                  <div class="folder-name">${esc(t.name)}</div>
+                  <div class="folder-sub">${t.parts} पार्ट &bull; कुल ${t.totalQs} प्रश्न</div>
+                </div>
+              </div>
+              <span class="chevron">&rsaquo;</span>
+            </button>
+          `).join('') +
+          `</div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="backToFoldersBtn">&larr; सभी विषयों पर वापस</button>
+          </div>`;
+
+        $('backToFoldersBtn').addEventListener('click', () => { selectedFolder = null; renderHome(); });
+        box.querySelectorAll('[data-open-topic]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedSubfolder = btn.dataset.openTopic;
+            renderHome();
+          });
+        });
+        return;
+      }
+
+      heading.textContent = `${selectedSubfolder} — पार्ट्स`;
+      bc.style.display = 'flex';
+      bc.innerHTML = `
+        <button type="button" class="crumb" id="bcHome">&#128193; सभी विषय</button>
+        <span class="crumb-sep">&rsaquo;</span>
+        <button type="button" class="crumb" id="bcFolder">${esc(selectedFolder)}</button>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb current">${esc(selectedSubfolder)}</span>
+      `;
+      $('bcHome').addEventListener('click', () => { selectedFolder = null; selectedSubfolder = null; renderHome(); });
+      $('bcFolder').addEventListener('click', () => { selectedSubfolder = null; renderHome(); });
+
+      const parts = quizzesCache
+        .filter((q) => q.folder_name === selectedFolder && q.subfolder_name === selectedSubfolder)
+        .sort((a, b) => naturalSort(a.title, b.title) || (a.id - b.id));
+
+      box.innerHTML = parts.map((q) => renderQuizCardHtml(q, false, false)).join('') +
+        `<div style="margin-top:4px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="backToTopicsBtn">&larr; ${esc(selectedFolder)} के विषयों पर वापस</button>
+        </div>`;
+
+      bindQuizCardButtons(box);
+      $('backToTopicsBtn').addEventListener('click', () => { selectedSubfolder = null; renderHome(); });
     }
 
     // =========================================================
@@ -908,6 +1880,7 @@
       const q = quizzesCache.find((item) => item.id === quizId);
       if (!q) return;
       pendingQuiz = q;
+      $('startModalPath').textContent = `${q.folder_name} › ${q.subfolder_name}`;
       $('startModalTitle').textContent = q.title;
       $('startModalMeta').textContent = `${formatDisplayDate(q.quiz_date)} • ${q.question_count} Questions • ${formatDurationText(q.duration_seconds)}`;
       $('studentNameInput').value = lastStudentName;
@@ -933,9 +1906,13 @@
       $('confirmStartBtn').disabled = true;
       $('confirmStartBtn').textContent = 'Loading...';
 
+      const cols = hasFolderColumns
+        ? 'id, folder_name, subfolder_name, title, quiz_date, duration_seconds, question_count, questions'
+        : 'id, title, quiz_date, duration_seconds, question_count, questions';
+
       const { data, error } = await sb
         .from('daily_quizzes')
-        .select('id, title, quiz_date, duration_seconds, question_count, questions')
+        .select(cols)
         .eq('id', pendingQuiz.id)
         .single();
 
@@ -947,6 +1924,8 @@
         return;
       }
 
+      data.folder_name = normFolder(data.folder_name, DEFAULT_FOLDER);
+      data.subfolder_name = normFolder(data.subfolder_name, DEFAULT_SUBFOLDER);
       $('startModal').classList.remove('open');
       startLiveQuiz(data);
     });
@@ -980,9 +1959,7 @@
       pill.textContent = formatClock(remaining);
       pill.classList.toggle('low', remaining <= 120);
 
-      if (remaining <= 0 && !isSubmitting) {
-        submitQuiz(true);
-      }
+      if (remaining <= 0 && !isSubmitting) submitQuiz(true);
     }
 
     function renderCurrentQuestion() {
@@ -1068,7 +2045,7 @@
     });
 
     $('quitTestBtn').addEventListener('click', () => {
-      if (confirm('Test beech mein chhodne par progress save nahi hoga. Bahar niklein?')) {
+      if (confirm('टेस्ट बीच में छोड़ने पर प्रोग्रेस सेव नहीं होगा। बाहर निकलें?')) {
         clearInterval(timerId);
         inTest = false;
         showView('viewHome');
@@ -1079,7 +2056,7 @@
       const total = activeQuestions.length;
       const ans = Object.keys(userAnswers).length;
       const skip = total - ans;
-      $('submitModalText').textContent = `Aapne ${total} mein se ${ans} questions attempt kiye hain (${skip} skipped). Submit karne ke baad score turant dikhega.`;
+      $('submitModalText').textContent = `आपने ${total} में से ${ans} सवाल अटेम्प्ट किए हैं (${skip} skipped)। सबमिट करने पर स्कोर तुरंत दिखेगा।`;
       $('submitModal').classList.add('open');
     }
 
@@ -1128,6 +2105,7 @@
       const attempted = correct + wrong;
       const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
 
+      $('resQuizPath').textContent = `${activeQuiz.folder_name} › ${activeQuiz.subfolder_name}`;
       $('resQuizTitle').textContent = activeQuiz.title + (autoSubmitted ? ' • Auto-Submitted' : '');
       $('resScore').textContent = formatScore(finalScoreNum);
       $('resScoreSub').textContent = `out of ${total} • Accuracy ${accuracy}%`;
@@ -1136,7 +2114,7 @@
       $('resSkip').textContent = skip;
       $('resNeg').textContent = wrong > 0 ? `-${negDeduction.toFixed(2)}` : '0.00';
       $('resTimeTaken').textContent = `Time Taken: ${formatDurationText(elapsedSec)} • Attempted by: ${lastStudentName}`;
-      $('saveStatus').textContent = 'Score Leaderboard par save ho raha hai...';
+      $('saveStatus').textContent = 'स्कोर Leaderboard पर सेव हो रहा है...';
 
       activeLbQuizId = activeQuiz.id;
       document.querySelectorAll('#reviewFilters .tab-btn').forEach((t) => t.classList.toggle('active', t.dataset.filter === 'all'));
@@ -1158,10 +2136,10 @@
         .single();
 
       if (error) {
-        $('saveStatus').textContent = 'Note: Score online save nahi ho saka (' + error.message + ')';
+        $('saveStatus').textContent = 'नोट: स्कोर ऑनलाइन सेव नहीं हो सका (' + error.message + ')';
       } else {
         lastAttemptId = data?.id || null;
-        $('saveStatus').textContent = 'Score Leaderboard par save ho gaya!';
+        $('saveStatus').textContent = 'स्कोर Leaderboard पर सेव हो गया!';
       }
     }
 
@@ -1169,7 +2147,7 @@
       const box = $('reviewList');
       const items = lastReviewData.filter((r) => filter === 'all' || r.status === filter);
       if (items.length === 0) {
-        box.innerHTML = '<div class="card empty-state">Is category mein koi question nahi hai.</div>';
+        box.innerHTML = '<div class="card empty-state">इस कैटेगरी में कोई प्रश्न नहीं है।</div>';
         return;
       }
 
@@ -1185,6 +2163,10 @@
           return `<div class="${cls}"><b>${k})</b> <span>${esc(item.q[k])}${tag}</span></div>`;
         }).join('');
 
+        const expHtml = item.q.exp
+          ? `<div class="rev-exp"><strong>व्याख्या:</strong> ${esc(item.q.exp)}</div>`
+          : '';
+
         return `
           <div class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
@@ -1193,6 +2175,7 @@
             </div>
             <div style="font-weight:600;font-size:14.5px;margin-bottom:6px;white-space:pre-wrap;">${esc(item.q.q)}</div>
             ${optsHtml}
+            ${expHtml}
           </div>
         `;
       }).join('');
@@ -1220,6 +2203,7 @@
     async function openLeaderboard(quizId) {
       activeLbQuizId = quizId;
       const q = quizzesCache.find((item) => item.id === quizId);
+      $('lbPath').textContent = q ? `${q.folder_name} › ${q.subfolder_name}` : '';
       $('lbTitle').textContent = q ? `${q.title} — Leaderboard` : 'Leaderboard';
       $('lbMeta').textContent = q ? `${formatDisplayDate(q.quiz_date)} • Max Score: ${q.question_count} • Ranked by Score, then Time` : '';
       showView('viewLeaderboard');
@@ -1229,7 +2213,7 @@
     async function fetchLeaderboardRows(quizId) {
       const box = $('lbContainer');
       if (!sb) return;
-      box.innerHTML = '<div class="empty-state">Leaderboard load ho raha hai...</div>';
+      box.innerHTML = '<div class="empty-state">Leaderboard लोड हो रहा है...</div>';
 
       const { data, error } = await sb
         .from('quiz_attempts')
@@ -1246,7 +2230,7 @@
       }
 
       if (!data || data.length === 0) {
-        box.innerHTML = '<div class="empty-state">Abhi tak kisi ne yeh test attempt nahi kiya.</div>';
+        box.innerHTML = '<div class="empty-state">अभी तक किसी ने यह टेस्ट अटेम्प्ट नहीं किया।</div>';
         return;
       }
 
@@ -1288,14 +2272,133 @@
     });
 
     // =========================================================
-    // ADMIN PANEL
+    // ADMIN FOLDER & PART CONTROLS
+    // =========================================================
+    function getExistingFolders() {
+      const s = new Set(STARTER_FOLDERS);
+      quizzesCache.forEach((q) => { if (q.folder_name) s.add(q.folder_name); });
+      return Array.from(s).sort(naturalSort);
+    }
+
+    function getSubfoldersFor(folderName) {
+      const target = String(folderName || '').trim().toLowerCase();
+      const s = new Set();
+      quizzesCache.forEach((q) => {
+        if (q.folder_name.toLowerCase() === target && q.subfolder_name) {
+          s.add(q.subfolder_name);
+        }
+      });
+      return Array.from(s).sort(naturalSort);
+    }
+
+    function suggestNextPartTitle(folderName, subfolderName) {
+      const f = String(folderName || '').trim().toLowerCase();
+      const sf = String(subfolderName || '').trim().toLowerCase();
+      if (!f || !sf) return 'Part 1';
+      const matching = quizzesCache.filter(
+        (q) => q.folder_name.toLowerCase() === f && q.subfolder_name.toLowerCase() === sf
+      );
+      return `Part ${matching.length + 1}`;
+    }
+
+    function updatePathPreviewAndAutoPart() {
+      const f = $('adminFolderInput').value.trim() || '...';
+      const sf = $('adminSubfolderInput').value.trim() || '...';
+      const suggested = suggestNextPartTitle($('adminFolderInput').value, $('adminSubfolderInput').value);
+      if (!adminTitleManuallyEdited) {
+        $('adminQuizTitle').value = suggested;
+      }
+      const curTitle = $('adminQuizTitle').value.trim() || suggested;
+      $('selectedPathPreview').textContent = `पथ: ${f} › ${sf} › ${curTitle}`;
+    }
+
+    function renderFolderChips() {
+      const curF = $('adminFolderInput').value.trim().toLowerCase();
+      const folders = getExistingFolders();
+      $('folderDatalist').innerHTML = folders.map((f) => `<option value="${esc(f)}"></option>`).join('');
+      $('folderChips').innerHTML = folders.map((f) => `
+        <button type="button" class="chip ${f.toLowerCase() === curF ? 'selected' : ''}" data-pick-folder="${esc(f)}">${esc(f)}</button>
+      `).join('');
+
+      $('folderChips').querySelectorAll('[data-pick-folder]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('adminFolderInput').value = btn.dataset.pickFolder;
+          adminTitleManuallyEdited = false;
+          renderFolderChips();
+          renderSubfolderChips();
+          updatePathPreviewAndAutoPart();
+        });
+      });
+    }
+
+    function renderSubfolderChips() {
+      const curF = $('adminFolderInput').value.trim();
+      const curSf = $('adminSubfolderInput').value.trim().toLowerCase();
+      const subs = getSubfoldersFor(curF);
+      $('subfolderDatalist').innerHTML = subs.map((s) => `<option value="${esc(s)}"></option>`).join('');
+      if (subs.length === 0) {
+        $('subfolderChips').innerHTML = '<span class="hint" style="margin:0;">इस फोल्डर में अभी कोई विषय नहीं है — ऊपर नया नाम लिखें।</span>';
+        return;
+      }
+      $('subfolderChips').innerHTML = subs.map((s) => `
+        <button type="button" class="chip ${s.toLowerCase() === curSf ? 'selected' : ''}" data-pick-sub="${esc(s)}">${esc(s)}</button>
+      `).join('');
+
+      $('subfolderChips').querySelectorAll('[data-pick-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('adminSubfolderInput').value = btn.dataset.pickSub;
+          adminTitleManuallyEdited = false;
+          renderSubfolderChips();
+          updatePathPreviewAndAutoPart();
+        });
+      });
+    }
+
+    function syncAdminFolderControls() {
+      renderFolderChips();
+      renderSubfolderChips();
+      updatePathPreviewAndAutoPart();
+
+      const sel = $('adminFilterFolder');
+      const prev = sel.value || '__ALL__';
+      const usedFolders = Array.from(new Set(quizzesCache.map((q) => q.folder_name))).sort(naturalSort);
+      sel.innerHTML = '<option value="__ALL__">सभी फोल्डर</option>' +
+        usedFolders.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
+      sel.value = usedFolders.includes(prev) ? prev : '__ALL__';
+
+      const warn = $('adminSchemaWarn');
+      if (!hasFolderColumns) {
+        warn.style.display = 'block';
+        warn.innerHTML = '<strong>ज़रूरी:</strong> फोल्डर (Geography &rsaquo; विषय &rsaquo; Part) सेव करने के लिए Supabase SQL Editor में नया <strong>Folder Update SQL</strong> एक बार Run कर लें।';
+      } else {
+        warn.style.display = 'none';
+      }
+    }
+
+    $('adminFolderInput').addEventListener('input', () => {
+      adminTitleManuallyEdited = false;
+      renderFolderChips();
+      renderSubfolderChips();
+      updatePathPreviewAndAutoPart();
+    });
+    $('adminSubfolderInput').addEventListener('input', () => {
+      adminTitleManuallyEdited = false;
+      renderSubfolderChips();
+      updatePathPreviewAndAutoPart();
+    });
+    $('adminQuizTitle').addEventListener('input', () => {
+      adminTitleManuallyEdited = true;
+      updatePathPreviewAndAutoPart();
+    });
+    $('adminFilterFolder').addEventListener('change', renderAdminManageList);
+
+    // =========================================================
+    // ADMIN LOGIN & INTERACTIVE PREVIEW / PUBLISH
     // =========================================================
     $('openAdminBtn').addEventListener('click', () => {
       showView('viewAdmin');
       $('adminQuizDate').value = getTodayLocal();
-      if (!$('adminQuizTitle').value.trim()) {
-        $('adminQuizTitle').value = `Daily Test (${formatDisplayDate(getTodayLocal())})`;
-      }
+      syncAdminFolderControls();
       renderAdminManageList();
     });
 
@@ -1310,7 +2413,7 @@
       errBox.style.display = 'none';
       if (!pass || !sb) {
         if (!sb) {
-          errBox.textContent = 'Database connected nahi hai. Page refresh karein.';
+          errBox.textContent = 'Database connected नहीं है। पेज रिफ्रेश करें।';
           errBox.style.display = 'block';
         }
         return;
@@ -1331,7 +2434,7 @@
       }
 
       if (!data) {
-        errBox.textContent = 'Galat password. Kripya sahi password dalein.';
+        errBox.textContent = 'गलत पासवर्ड। कृपया सही पासवर्ड डालें।';
         errBox.style.display = 'block';
         return;
       }
@@ -1341,6 +2444,7 @@
       $('adminLoginCard').style.display = 'none';
       $('adminPanelContent').style.display = 'block';
       $('adminLogoutBtn').style.display = 'inline-flex';
+      syncAdminFolderControls();
       renderAdminManageList();
     });
 
@@ -1356,124 +2460,233 @@
       $('adminPublishMsg').style.display = 'none';
     });
 
-    function showParseSummary(result) {
+    function renderPreviewBox() {
       const box = $('parseSummaryBox');
       box.style.display = 'block';
-      const autoSec = result.valid.length * SECONDS_PER_QUESTION;
+
+      const readyCount = previewItems.filter((it) => it.ans).length;
+      const missingAnsCount = previewItems.length - readyCount;
+      const autoSec = previewItems.length * SECONDS_PER_QUESTION;
 
       let html = '';
-      if (result.valid.length > 0) {
-        html += `<div class="alert alert-success" style="margin-bottom:8px;"><strong>${result.valid.length} questions ready!</strong> Auto timer: <strong>${esc(formatDurationText(autoSec))}</strong> (40 sec/Q)</div>`;
+      if (previewItems.length === 0) {
+        html += `<div class="alert alert-error" style="margin-bottom:8px;">कोई सवाल पहचान में नहीं आया। कृपया जाँचें कि हर सवाल में 4 ऑप्शन (A/B/C/D या क/ख/ग/घ या अ/ब/स/द) हों।</div>`;
+      } else if (missingAnsCount === 0) {
+        html += `<div class="alert alert-success" style="margin-bottom:8px;"><strong>${readyCount} सवाल तैयार हैं!</strong> सभी के उत्तर मिल गए। ऑटो टाइमर: <strong>${esc(formatDurationText(autoSec))}</strong> (40 sec/Q)</div>`;
       } else {
-        html += `<div class="alert alert-error" style="margin-bottom:8px;">Koi valid question nahi mila. Format check karein.</div>`;
+        html += `<div class="alert alert-warn" style="margin-bottom:8px;"><strong>${readyCount} तैयार</strong> &bull; <strong>${missingAnsCount} सवालों में उत्तर चुनना बाकी है</strong> (नीचे पीले कार्ड पर सीधे A/B/C/D टैप करें)। ऑटो टाइमर: <strong>${esc(formatDurationText(autoSec))}</strong></div>`;
       }
 
-      if (result.errors.length > 0) {
-        html += `<div class="alert alert-warn" style="margin-bottom:8px;"><strong>${result.errors.length} questions skip hue:</strong><br/>${result.errors.map(esc).join('<br/>')}</div>`;
+      if (previewErrors.length > 0) {
+        html += `<div class="alert alert-error" style="margin-bottom:8px;"><strong>${previewErrors.length} अधूरे ब्लॉक स्किप हुए:</strong><br/>${previewErrors.map(esc).join('<br/>')}</div>`;
       }
 
-      if (result.valid.length > 0) {
+      if (previewItems.length > 0) {
         html += `<div class="preview-list">` +
-          result.valid.map((item, i) => `
-            <div class="preview-q">
-              <strong>${i + 1}. ${esc(item.q)}</strong><br/>
-              <span style="color:var(--muted);">A) ${esc(item.A)} | B) ${esc(item.B)} | C) ${esc(item.C)} | D) ${esc(item.D)}</span><br/>
-              <span style="color:var(--success);font-weight:600;">Ans: ${item.ans}</span>
-            </div>
-          `).join('') +
+          previewItems.map((it, idx) => {
+            const miss = !it.ans;
+            const rawNote = (miss && it.rawAns)
+              ? `<span class="badge badge-warn">पढ़ा गया: ${esc(it.rawAns)} — नीचे चुनें</span>`
+              : (miss ? '<span class="badge badge-warn">उत्तर चुनें</span>' : `<span class="badge badge-success">Ans: ${it.ans}</span>`);
+            const btns = ['A', 'B', 'C', 'D'].map((k) =>
+              `<button type="button" class="pv-ans-btn ${it.ans === k ? 'picked' : ''}" data-pv-idx="${idx}" data-pv-ans="${k}">${k}</button>`
+            ).join('');
+            const expTag = it.exp ? `<div class="hint" style="margin-top:4px;"><strong>व्याख्या:</strong> ${esc(it.exp)}</div>` : '';
+            return `
+              <div class="preview-q ${miss ? 'needs-ans' : ''}">
+                <div class="pv-head">
+                  <strong>${idx + 1}. ${esc(it.q)}</strong>
+                  <button type="button" class="btn btn-danger btn-xs" data-pv-del="${idx}" title="हटाएं">&times;</button>
+                </div>
+                <div class="pv-opts">
+                  <b>A)</b> ${esc(it.A)} &nbsp;|&nbsp; <b>B)</b> ${esc(it.B)}<br/>
+                  <b>C)</b> ${esc(it.C)} &nbsp;|&nbsp; <b>D)</b> ${esc(it.D)}
+                </div>
+                <div class="pv-ans-bar">
+                  ${btns}
+                  ${rawNote}
+                </div>
+                ${expTag}
+              </div>
+            `;
+          }).join('') +
           `</div>`;
       }
 
       box.innerHTML = html;
+
+      box.querySelectorAll('[data-pv-ans]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.pvIdx);
+          if (previewItems[i]) {
+            previewItems[i].ans = btn.dataset.pvAns;
+            renderPreviewBox();
+          }
+        });
+      });
+
+      box.querySelectorAll('[data-pv-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.pvDel);
+          previewItems.splice(i, 1);
+          renderPreviewBox();
+        });
+      });
     }
 
-    $('previewParseBtn').addEventListener('click', () => {
-      const res = parseBulkQuestions($('adminRawText').value);
-      showParseSummary(res);
-    });
+    function runParseFromTextarea() {
+      const raw = $('adminRawText').value;
+      const res = parseBulkQuestions(raw);
+      previewItems = res.items;
+      previewErrors = res.errors;
+      lastParsedRaw = raw;
+      renderPreviewBox();
+    }
+
+    $('previewParseBtn').addEventListener('click', runParseFromTextarea);
 
     $('publishQuizBtn').addEventListener('click', async () => {
       const msg = $('adminPublishMsg');
       msg.style.display = 'none';
 
+      const folder = $('adminFolderInput').value.trim();
+      const subfolder = $('adminSubfolderInput').value.trim();
       const title = $('adminQuizTitle').value.trim();
       const date = $('adminQuizDate').value || getTodayLocal();
       const customMin = Number($('adminQuizTimer').value);
-      const parsed = parseBulkQuestions($('adminRawText').value);
-      showParseSummary(parsed);
 
+      if (!folder) {
+        msg.className = 'alert alert-error';
+        msg.textContent = '1. मुख्य फोल्डर (जैसे Geography) डालना ज़रूरी है।';
+        msg.style.display = 'block';
+        return;
+      }
+      if (!subfolder) {
+        msg.className = 'alert alert-error';
+        msg.textContent = '2. विषय / टॉपिक (Sub-Folder) का नाम डालना ज़रूरी है।';
+        msg.style.display = 'block';
+        return;
+      }
       if (!title) {
         msg.className = 'alert alert-error';
-        msg.textContent = 'Test title dalna zaroori hai.';
+        msg.textContent = '3. पार्ट / टेस्ट का नाम (जैसे Part 1) डालना ज़रूरी है।';
         msg.style.display = 'block';
         return;
       }
-      if (parsed.valid.length === 0) {
+
+      const rawNow = $('adminRawText').value;
+      if (rawNow !== lastParsedRaw || (previewItems.length === 0 && rawNow.trim().length > 0)) {
+        runParseFromTextarea();
+      } else {
+        renderPreviewBox();
+      }
+
+      const validItems = previewItems.filter((it) => it.ans && ['A', 'B', 'C', 'D'].includes(it.ans));
+      const missingAnsCount = previewItems.length - validItems.length;
+
+      if (validItems.length === 0) {
         msg.className = 'alert alert-error';
-        msg.textContent = 'Publish karne ke liye kam se kam 1 valid question hona chahiye.';
+        msg.textContent = 'पब्लिश करने के लिए कम से कम 1 सही उत्तर वाला सवाल होना चाहिए। नीचे Preview में A/B/C/D चुनें।';
         msg.style.display = 'block';
         return;
       }
-      if (parsed.errors.length > 0) {
-        const ok = confirm(`${parsed.errors.length} questions mein error hai aur skip honge. Baaki ${parsed.valid.length} questions publish karein?`);
+
+      if (missingAnsCount > 0) {
+        const ok = confirm(`${missingAnsCount} सवालों में उत्तर नहीं चुना गया है और वे छूट जाएंगे। क्या बाकी ${validItems.length} सवाल अभी पब्लिश करें?\n(पहले सभी उत्तर चुनने के लिए Cancel दबाएं और पीले बॉक्स पर A/B/C/D टैप करें।)`);
+        if (!ok) return;
+      } else if (previewErrors.length > 0) {
+        const ok = confirm(`${previewErrors.length} अधूरे ब्लॉक स्किप होंगे। बाकी ${validItems.length} सवाल पब्लिश करें?`);
         if (!ok) return;
       }
 
-      const durationSec = customMin > 0 ? Math.round(customMin * 60) : parsed.valid.length * SECONDS_PER_QUESTION;
+      const payloadQuestions = validItems.map((it) => {
+        const obj = { q: it.q, A: it.A, B: it.B, C: it.C, D: it.D, ans: it.ans };
+        if (it.exp) obj.exp = it.exp;
+        return obj;
+      });
+
+      const durationSec = customMin > 0 ? Math.round(customMin * 60) : payloadQuestions.length * SECONDS_PER_QUESTION;
 
       $('publishQuizBtn').disabled = true;
       $('publishQuizBtn').textContent = 'Publishing...';
 
-      const { error } = await sb.rpc('publish_quiz', {
-        p_pass: adminPass,
-        p_title: title,
-        p_date: date,
-        p_duration: durationSec,
-        p_questions: parsed.valid
-      });
+      let publishRes;
+      if (hasFolderColumns) {
+        publishRes = await sb.rpc('publish_quiz_v2', {
+          p_pass: adminPass,
+          p_folder: folder,
+          p_subfolder: subfolder,
+          p_title: title,
+          p_date: date,
+          p_duration: durationSec,
+          p_questions: payloadQuestions
+        });
+      } else {
+        publishRes = { error: { message: 'नया Folder SQL अभी Supabase में Run नहीं हुआ है। पहले Folder Update SQL Run करें और पेज रिफ्रेश करें।' } };
+      }
 
       $('publishQuizBtn').disabled = false;
-      $('publishQuizBtn').textContent = 'Publish Live';
+      $('publishQuizBtn').textContent = '🚀 Publish Live';
 
-      if (error) {
+      if (publishRes.error) {
         msg.className = 'alert alert-error';
-        msg.textContent = 'Publish fail: ' + error.message;
+        msg.textContent = 'Publish fail: ' + publishRes.error.message;
         msg.style.display = 'block';
         return;
       }
 
       msg.className = 'alert alert-success';
-      msg.textContent = `Success! "${title}" (${parsed.valid.length} Qs, ${formatDurationText(durationSec)}) live ho gaya.`;
+      msg.textContent = `सफल! "${folder} › ${subfolder} › ${title}" (${payloadQuestions.length} सवाल, ${formatDurationText(durationSec)}) लाइव हो गया।`;
       msg.style.display = 'block';
+
       $('adminRawText').value = '';
       $('adminQuizTimer').value = '';
+      previewItems = [];
+      previewErrors = [];
+      lastParsedRaw = '';
+      adminTitleManuallyEdited = false;
       $('parseSummaryBox').style.display = 'none';
+
       await loadQuizzes();
     });
 
     function renderAdminManageList() {
       const box = $('adminManageList');
       if (!box) return;
-      if (quizzesCache.length === 0) {
-        box.innerHTML = '<p class="hint">Abhi koi published test nahi hai.</p>';
+      const filt = $('adminFilterFolder').value || '__ALL__';
+      const list = quizzesCache
+        .filter((q) => filt === '__ALL__' || q.folder_name === filt)
+        .sort((a, b) => naturalSort(a.folder_name, b.folder_name) || naturalSort(a.subfolder_name, b.subfolder_name) || naturalSort(a.title, b.title));
+
+      if (list.length === 0) {
+        box.innerHTML = '<p class="hint">इस फोल्डर में अभी कोई टेस्ट नहीं है।</p>';
         return;
       }
-      box.innerHTML = quizzesCache.map((q) => `
+
+      box.innerHTML = list.map((q) => `
         <div class="admin-quiz-row">
           <div style="min-width:0;">
-            <div style="font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(q.title)}</div>
+            <div class="quiz-path">${esc(q.folder_name)} &rsaquo; ${esc(q.subfolder_name)}</div>
+            <div style="font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(q.title)}</div>
             <div class="hint">${esc(formatDisplayDate(q.quiz_date))} &bull; ${q.question_count} Qs &bull; ${esc(formatDurationText(q.duration_seconds))}</div>
           </div>
-          <button class="btn btn-danger btn-sm" data-del-id="${q.id}">Delete</button>
+          <div class="admin-row-actions">
+            ${hasFolderColumns ? `<button class="btn btn-warn btn-sm" data-move-id="${q.id}">फोल्डर/नाम बदलें</button>` : ''}
+            <button class="btn btn-danger btn-sm" data-del-id="${q.id}">Delete</button>
+          </div>
         </div>
       `).join('');
+
+      box.querySelectorAll('[data-move-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openMoveModal(Number(btn.dataset.moveId)));
+      });
 
       box.querySelectorAll('[data-del-id]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = Number(btn.dataset.delId);
           const target = quizzesCache.find((item) => item.id === id);
           if (!target) return;
-          if (!confirm(`"${target.title}" aur uska Leaderboard permanently delete karein?`)) return;
+          if (!confirm(`"${target.folder_name} › ${target.subfolder_name} › ${target.title}" और उसका Leaderboard हमेशा के लिए डिलीट करें?`)) return;
 
           btn.disabled = true;
           const { error } = await sb.rpc('delete_quiz', { p_pass: adminPass, p_quiz_id: id });
@@ -1487,8 +2700,62 @@
       });
     }
 
+    // Move / Edit Folder Modal
+    function openMoveModal(quizId) {
+      const target = quizzesCache.find((item) => item.id === quizId);
+      if (!target) return;
+      moveTargetQuizId = quizId;
+      $('moveModalErr').style.display = 'none';
+      $('moveFolderInput').value = target.folder_name;
+      $('moveSubfolderInput').value = target.subfolder_name;
+      $('moveTitleInput').value = target.title;
+      $('moveModal').classList.add('open');
+    }
+
+    $('cancelMoveBtn').addEventListener('click', () => $('moveModal').classList.remove('open'));
+    $('confirmMoveBtn').addEventListener('click', async () => {
+      if (!moveTargetQuizId || !sb) return;
+      const err = $('moveModalErr');
+      err.style.display = 'none';
+
+      const f = $('moveFolderInput').value.trim();
+      const sf = $('moveSubfolderInput').value.trim();
+      const t = $('moveTitleInput').value.trim();
+      if (!f || !sf || !t) {
+        err.textContent = 'तीनों बॉक्स भरना ज़रूरी है।';
+        err.style.display = 'block';
+        return;
+      }
+
+      $('confirmMoveBtn').disabled = true;
+      $('confirmMoveBtn').textContent = 'Saving...';
+
+      const { error } = await sb.rpc('update_quiz_meta', {
+        p_pass: adminPass,
+        p_quiz_id: moveTargetQuizId,
+        p_folder: f,
+        p_subfolder: sf,
+        p_title: t
+      });
+
+      $('confirmMoveBtn').disabled = false;
+      $('confirmMoveBtn').textContent = 'Save Changes';
+
+      if (error) {
+        err.textContent = 'Save fail: ' + error.message;
+        err.style.display = 'block';
+        return;
+      }
+
+      $('moveModal').classList.remove('open');
+      await loadQuizzes();
+    });
+
     $('goHomeBrand').addEventListener('click', () => {
       if (!inTest) {
+        selectedFolder = null;
+        selectedSubfolder = null;
+        setHomeMode('folders');
         showView('viewHome');
         loadQuizzes();
       }
