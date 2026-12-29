@@ -146,8 +146,8 @@
     /* Home Mode Tabs & Breadcrumb */
     .mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: #e9edf7;
       padding: 4px;
       border-radius: 12px;
@@ -158,12 +158,13 @@
       background: transparent;
       color: #475569;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 9px 10px;
+      padding: 9px 5px;
       border-radius: 9px;
       cursor: pointer;
       transition: 0.15s ease;
+      white-space: nowrap;
     }
     .mode-btn.active {
       background: #fff;
@@ -671,6 +672,183 @@
       .admin-quiz-row { flex-direction: column; align-items: flex-start; }
       .admin-row-actions { width: 100%; justify-content: flex-end; }
     }
+
+    /* Attempted strip on quiz cards & History */
+    .last-result-strip {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .quiz-actions-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-check-sheet {
+      grid-column: 1 / -1;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+    }
+    .btn-check-sheet:hover:not(:disabled) { background: #d1fae5; }
+
+    /* Review Mode Toggle & Side-by-Side Answer Sheet */
+    .review-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 2px 10px;
+    }
+    .review-mode-toggle {
+      display: inline-flex;
+      background: #e9edf7;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .rm-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .rm-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .sbs-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .sbs-head {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr 1fr 94px;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .sbs-row {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr 1fr 94px;
+      gap: 10px;
+      align-items: start;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      font-size: 13px;
+    }
+    .sbs-row:last-child { border-bottom: none; }
+    .sbs-row.correct { border-left-color: var(--success); background: #fcfffd; }
+    .sbs-row.wrong { border-left-color: var(--danger); background: #fffcfc; }
+    .sbs-row.skip { border-left-color: #94a3b8; }
+    .sbs-q {
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sbs-qnum {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .sbs-ans-cell {
+      font-size: 12.5px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .sbs-ans-cell.ok { color: #065f46; font-weight: 600; }
+    .sbs-ans-cell.bad { color: #991b1b; font-weight: 600; }
+    .sbs-ans-cell.skip { color: var(--muted); }
+    .sbs-mobile-side { display: contents; }
+    .sbs-lbl { display: none; font-size: 11px; color: var(--muted); font-weight: 600; margin-right: 3px; }
+    .sbs-exp {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 6px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .sbs-status { text-align: right; }
+
+    /* My Results History & Search */
+    .history-search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .history-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .history-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .history-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .r-ok { color: var(--success); }
+    .r-bad { color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .sbs-head { display: none; }
+      .sbs-row {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 9px;
+        padding: 10px 10px;
+      }
+      .sbs-mobile-side {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-left: 1px dashed var(--border);
+        padding-left: 9px;
+      }
+      .sbs-status {
+        order: -1;
+        text-align: left;
+      }
+      .sbs-lbl { display: inline; }
+      .history-summary { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -696,8 +874,9 @@
       <div id="homeError" class="alert alert-error" style="display:none;"></div>
 
       <div class="mode-switch">
-        <button class="mode-btn active" id="modeFoldersBtn">&#128193; विषय (Folders)</button>
-        <button class="mode-btn" id="modeLatestBtn">&#128338; सभी टेस्ट (Latest)</button>
+        <button class="mode-btn active" id="modeFoldersBtn">&#128193; विषय</button>
+        <button class="mode-btn" id="modeLatestBtn">&#128338; ताज़ा</button>
+        <button class="mode-btn" id="modeHistoryBtn">&#128202; मेरे रिज़ल्ट</button>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
@@ -763,10 +942,10 @@
         <div id="saveStatus" class="hint" style="margin-top:8px;"></div>
 
         <div class="stat-grid">
-          <div class="stat-box ok"><b id="resCorrect">0</b><span>Correct (+1)</span></div>
-          <div class="stat-box bad"><b id="resWrong">0</b><span>Wrong (-1/3)</span></div>
-          <div class="stat-box"><b id="resSkip">0</b><span>Skipped (0)</span></div>
-          <div class="stat-box bad"><b id="resNeg">-0.00</b><span>Negative</span></div>
+          <div class="stat-box ok"><b id="resCorrect">0</b><span>सही (+1)</span></div>
+          <div class="stat-box bad"><b id="resWrong">0</b><span>गलत (-1/3)</span></div>
+          <div class="stat-box"><b id="resSkip">0</b><span>छोड़े (0)</span></div>
+          <div class="stat-box bad"><b id="resNeg">-0.00</b><span>नेगेटिव</span></div>
         </div>
 
         <div class="hint" id="resTimeTaken" style="margin-top:10px;"></div>
@@ -775,14 +954,21 @@
           <button class="btn btn-primary" id="resLeaderboardBtn">&#127942; Leaderboard</button>
           <button class="btn btn-secondary" id="resHomeBtn">&larr; वापस</button>
         </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="resRetakeBtn" style="margin-top:8px;display:none;">&#8635; इस टेस्ट को दोबारा दें</button>
       </div>
 
-      <h3 style="font-size:15px;font-weight:700;margin:16px 2px 8px;">Answer Review</h3>
+      <div class="review-header-row">
+        <h3 style="font-size:15px;font-weight:700;">आंसर शीट (Answer Review)</h3>
+        <div class="review-mode-toggle">
+          <button type="button" class="rm-btn active" id="rmSideBtn">&#8644; साइड-बाय-साइड</button>
+          <button type="button" class="rm-btn" id="rmCardBtn">&#9776; पूरा रिव्यू</button>
+        </div>
+      </div>
       <div class="filter-tabs" id="reviewFilters">
-        <button class="tab-btn active" data-filter="all">All</button>
-        <button class="tab-btn" data-filter="wrong">Wrong</button>
-        <button class="tab-btn" data-filter="correct">Correct</button>
-        <button class="tab-btn" data-filter="skip">Skipped</button>
+        <button class="tab-btn active" data-filter="all" id="fltAllBtn">सभी</button>
+        <button class="tab-btn" data-filter="wrong" id="fltWrongBtn">गलत</button>
+        <button class="tab-btn" data-filter="correct" id="fltCorrectBtn">सही</button>
+        <button class="tab-btn" data-filter="skip" id="fltSkipBtn">छोड़े</button>
       </div>
       <div id="reviewList"></div>
     </section>
@@ -974,9 +1160,11 @@
     }
 
     // App State
+    const MY_ATTEMPTS_KEY = 'quiz_my_attempts_v1';
     let quizzesCache = [];
     let hasFolderColumns = true;
-    let homeMode = 'folders'; // 'folders' | 'latest'
+    let hasAnswersColumn = true;
+    let homeMode = 'folders'; // 'folders' | 'latest' | 'history'
     let selectedFolder = null;
     let selectedSubfolder = null;
 
@@ -992,8 +1180,16 @@
     let inTest = false;
     let lastAttemptId = null;
     let lastReviewData = [];
+    let currentReviewFilter = 'all';
+    let reviewDisplayMode = 'side'; // 'side' | 'card'
+    let activeResultQuizId = null;
+    let resultBackTarget = 'home'; // 'home' | 'leaderboard' | 'history'
     let lastStudentName = localStorage.getItem('quiz_student_name') || '';
     let activeLbQuizId = null;
+    let lbRowsCache = [];
+    let historyRowsCache = [];
+    let historySearchResults = null; // null = showing local attempts
+    let historySearchQuery = '';
     let adminPass = '';
     let paletteOpen = false;
     let moveTargetQuizId = null;
@@ -1073,6 +1269,101 @@
       if (n.includes('reason') || n.includes('रीज')) return '&#129504;';
       if (n.includes('static') || n.includes('gk') || n.includes('जीके')) return '&#128218;';
       return '&#128193;';
+    }
+
+    // =========================================================
+    // LOCAL ATTEMPT HISTORY & ANSWER SHEET HELPERS
+    // =========================================================
+    function loadMyAttempts() {
+      try {
+        const raw = localStorage.getItem(MY_ATTEMPTS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMyAttempts(arr) {
+      try {
+        localStorage.setItem(MY_ATTEMPTS_KEY, JSON.stringify(arr.slice(0, 40)));
+      } catch (e) {
+        // Ignore storage quota errors cleanly
+      }
+    }
+
+    function recordLocalAttempt(entry) {
+      const list = loadMyAttempts();
+      list.unshift(entry);
+      saveMyAttempts(list);
+      return entry;
+    }
+
+    function updateLocalAttemptId(localKey, dbId) {
+      if (!dbId) return;
+      const list = loadMyAttempts();
+      const idx = list.findIndex((a) => a.localKey === localKey);
+      if (idx !== -1) {
+        list[idx].id = dbId;
+        saveMyAttempts(list);
+      }
+    }
+
+    function getLatestAttemptForQuiz(quizId) {
+      const list = loadMyAttempts();
+      return list.find((a) => Number(a.quiz_id) === Number(quizId)) || null;
+    }
+
+    function findLocalAttemptById(dbId) {
+      if (!dbId) return null;
+      return loadMyAttempts().find((a) => Number(a.id) === Number(dbId)) || null;
+    }
+
+    function normalizeAnsMap(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+      const out = {};
+      Object.keys(raw).forEach((k) => {
+        const val = String(raw[k] || '').toUpperCase();
+        if (['A', 'B', 'C', 'D'].includes(val)) out[String(k)] = val;
+      });
+      return out;
+    }
+
+    function formatIsoDateTimeShort(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function buildReviewData(questions, ansMap) {
+      const map = normalizeAnsMap(ansMap);
+      let correct = 0;
+      let wrong = 0;
+      let skip = 0;
+      const reviewData = [];
+
+      questions.forEach((q, idx) => {
+        const picked = map[String(idx)] || null;
+        let status = 'skip';
+        if (!picked) {
+          skip++;
+        } else if (picked === q.ans) {
+          correct++;
+          status = 'correct';
+        } else {
+          wrong++;
+          status = 'wrong';
+        }
+        reviewData.push({ idx, q, picked, status });
+      });
+
+      const negDeduction = wrong / 3;
+      const rawScore = correct - negDeduction;
+      const finalScoreNum = Math.abs(rawScore) < 0.005 ? 0 : Number(rawScore.toFixed(2));
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+      return { reviewData, correct, wrong, skip, negDeduction, finalScoreNum, accuracy };
     }
 
     function showView(viewId) {
@@ -1702,16 +1993,32 @@
       homeMode = mode;
       $('modeFoldersBtn').classList.toggle('active', mode === 'folders');
       $('modeLatestBtn').classList.toggle('active', mode === 'latest');
+      $('modeHistoryBtn').classList.toggle('active', mode === 'history');
       renderHome();
     }
 
     $('modeFoldersBtn').addEventListener('click', () => setHomeMode('folders'));
     $('modeLatestBtn').addEventListener('click', () => setHomeMode('latest'));
+    $('modeHistoryBtn').addEventListener('click', () => setHomeMode('history'));
 
     function renderQuizCardHtml(q, showPath, highlightLatest) {
       const pathHtml = showPath
         ? `<div class="quiz-path">${esc(q.folder_name)} &rsaquo; ${esc(q.subfolder_name)}</div>`
         : '';
+      const myAtt = getLatestAttemptForQuiz(q.id);
+      const lastStripHtml = myAtt
+        ? `<div class="last-result-strip">&#10003; पिछला स्कोर: <b>${formatScore(myAtt.score)}</b> / ${q.question_count} &bull; <span class="r-ok">सही: ${myAtt.correct_count}</span> &bull; <span class="r-bad">गलत: ${myAtt.wrong_count}</span> &bull; छोड़े: ${myAtt.unattempted_count}</div>`
+        : '';
+      const actionsHtml = myAtt
+        ? `<div class="quiz-actions-3">
+            <button class="btn btn-primary btn-sm" data-start-id="${q.id}">&#8635; फिर से दें</button>
+            <button class="btn btn-secondary btn-sm" data-lb-id="${q.id}">&#127942; Leaderboard</button>
+            <button class="btn btn-check-sheet btn-sm" data-check-quiz-id="${q.id}">&#128203; मेरा रिज़ल्ट व आंसर शीट देखें</button>
+          </div>`
+        : `<div class="quiz-actions">
+            <button class="btn btn-primary btn-sm" data-start-id="${q.id}">Start Test</button>
+            <button class="btn btn-secondary btn-sm" data-lb-id="${q.id}">&#127942; Leaderboard</button>
+          </div>`;
       return `
         <div class="card quiz-item ${highlightLatest ? 'latest' : ''}">
           ${pathHtml}
@@ -1723,10 +2030,8 @@
             <span class="badge badge-danger">-1/3 Neg</span>
           </div>
           <div class="quiz-title">${esc(q.title)}</div>
-          <div class="quiz-actions">
-            <button class="btn btn-primary btn-sm" data-start-id="${q.id}">Start Test</button>
-            <button class="btn btn-secondary btn-sm" data-lb-id="${q.id}">&#127942; Leaderboard</button>
-          </div>
+          ${lastStripHtml}
+          ${actionsHtml}
         </div>
       `;
     }
@@ -1738,6 +2043,152 @@
       container.querySelectorAll('[data-lb-id]').forEach((btn) => {
         btn.addEventListener('click', () => openLeaderboard(Number(btn.dataset.lbId)));
       });
+      container.querySelectorAll('[data-check-quiz-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const att = getLatestAttemptForQuiz(Number(btn.dataset.checkQuizId));
+          if (att) openSavedAttempt(att, 'home');
+        });
+      });
+    }
+
+    function renderHistoryView() {
+      const box = $('quizListContainer');
+      const bc = $('folderBreadcrumb');
+      const heading = $('homeSectionHeading');
+      bc.style.display = 'none';
+      heading.textContent = historySearchResults !== null
+        ? `खोजे गए रिज़ल्ट: "${historySearchQuery}"`
+        : 'मेरे पिछले टेस्ट व आंसर शीट';
+
+      const list = historySearchResults !== null ? historySearchResults : loadMyAttempts();
+      historyRowsCache = list;
+
+      const searchCard = `
+        <div class="card">
+          <label class="field-label" for="histNameSearchInput">दूसरे फोन से दिया टेस्ट खोजें (नाम लिखें)</label>
+          <div class="history-search-row">
+            <input type="text" id="histNameSearchInput" value="${esc(historySearchQuery)}" placeholder="अपना नाम लिखें..." />
+            <button type="button" class="btn btn-primary btn-sm" id="histSearchBtn">खोजें</button>
+          </div>
+          ${historySearchResults !== null
+            ? `<button type="button" class="btn btn-ghost btn-sm" id="histClearSearchBtn" style="margin-top:6px;padding-left:0;">&larr; इस फोन के रिज़ल्ट दिखाएं</button>`
+            : '<div class="hint">इस फोन पर दिए हुए सभी टेस्ट नीचे अपने-आप सेव हैं।</div>'}
+        </div>
+      `;
+
+      let statsHtml = '';
+      if (list.length > 0) {
+        const totRight = list.reduce((s, a) => s + (Number(a.correct_count) || 0), 0);
+        const totWrong = list.reduce((s, a) => s + (Number(a.wrong_count) || 0), 0);
+        const totAtt = totRight + totWrong;
+        const avgAcc = totAtt > 0 ? ((totRight / totAtt) * 100).toFixed(1) : '0.0';
+        statsHtml = `
+          <div class="history-summary">
+            <div class="stat-box"><b>${list.length}</b><span>कुल टेस्ट</span></div>
+            <div class="stat-box ok"><b>${totRight}</b><span>कुल सही</span></div>
+            <div class="stat-box bad"><b>${totWrong}</b><span>कुल गलत</span></div>
+            <div class="stat-box"><b>${avgAcc}%</b><span>सटीकता</span></div>
+          </div>
+        `;
+      }
+
+      const itemsHtml = list.length === 0
+        ? `<div class="card empty-state">${historySearchResults !== null ? 'इस नाम से कोई टेस्ट रिज़ल्ट नहीं मिला।' : 'अभी तक इस फोन से कोई टेस्ट सबमिट नहीं किया गया है।<br/>टेस्ट सबमिट करते ही आपका रिज़ल्ट और आंसर शीट यहाँ दिखेगी।'}</div>`
+        : list.map((a, idx) => {
+            const qMeta = quizzesCache.find((q) => Number(q.id) === Number(a.quiz_id));
+            const folderLbl = a.folder_name || qMeta?.folder_name || DEFAULT_FOLDER;
+            const subLbl = a.subfolder_name || qMeta?.subfolder_name || DEFAULT_SUBFOLDER;
+            const titleLbl = a.title || qMeta?.title || `Test #${a.quiz_id}`;
+            const qCount = a.question_count || qMeta?.question_count || ((Number(a.correct_count) || 0) + (Number(a.wrong_count) || 0) + (Number(a.unattempted_count) || 0));
+            const hasAns = a.answers && typeof a.answers === 'object' && Object.keys(a.answers).length >= 0;
+            const dateStr = formatIsoDateTimeShort(a.created_at);
+            return `
+              <div class="card history-item">
+                <div class="quiz-path">${esc(folderLbl)} &rsaquo; ${esc(subLbl)}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div class="quiz-title" style="font-size:15px;">${esc(titleLbl)}</div>
+                  <span class="badge">${formatScore(a.score)} / ${qCount}</span>
+                </div>
+                <div class="history-stats">
+                  <span class="r-ok">&#10003; सही: ${a.correct_count}</span>
+                  <span>&bull;</span>
+                  <span class="r-bad">&#10007; गलत: ${a.wrong_count}</span>
+                  <span>&bull;</span>
+                  <span style="color:var(--muted);">छोड़े: ${a.unattempted_count}</span>
+                  <span>&bull;</span>
+                  <span style="color:var(--muted);">${esc(formatDurationText(a.time_taken_seconds))}</span>
+                </div>
+                <div class="hint" style="margin:0;">${esc(a.student_name)}${dateStr ? ' &bull; ' + esc(dateStr) : ''}</div>
+                <div class="quiz-actions">
+                  <button type="button" class="btn btn-check-sheet btn-sm" style="grid-column:auto;" data-hist-open="${idx}">&#128203; ${hasAns ? 'आंसर शीट देखें' : 'स्कोर देखें'}</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-hist-lb="${a.quiz_id}">&#127942; Leaderboard</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      box.innerHTML = searchCard + statsHtml + itemsHtml;
+
+      $('histSearchBtn').addEventListener('click', async () => {
+        const q = $('histNameSearchInput').value.trim();
+        if (!q || !sb) return;
+        await searchAttemptsByName(q);
+      });
+      $('histNameSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('histSearchBtn').click();
+      });
+      if ($('histClearSearchBtn')) {
+        $('histClearSearchBtn').addEventListener('click', () => {
+          historySearchResults = null;
+          historySearchQuery = '';
+          renderHistoryView();
+        });
+      }
+      box.querySelectorAll('[data-hist-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const att = historyRowsCache[Number(btn.dataset.histOpen)];
+          if (att) openSavedAttempt(att, 'history');
+        });
+      });
+      box.querySelectorAll('[data-hist-lb]').forEach((btn) => {
+        btn.addEventListener('click', () => openLeaderboard(Number(btn.dataset.histLb)));
+      });
+    }
+
+    async function searchAttemptsByName(nameQuery) {
+      const box = $('quizListContainer');
+      historySearchQuery = nameQuery;
+      box.innerHTML = '<div class="card empty-state">रिज़ल्ट खोजे जा रहे हैं...</div>';
+
+      let { data, error } = await sb
+        .from('quiz_attempts')
+        .select('id, quiz_id, student_name, score, correct_count, wrong_count, unattempted_count, time_taken_seconds, answers, created_at')
+        .ilike('student_name', `%${nameQuery}%`)
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      if (error && (error.code === '42703' || /answers/i.test(error.message || ''))) {
+        hasAnswersColumn = false;
+        const fb = await sb
+          .from('quiz_attempts')
+          .select('id, quiz_id, student_name, score, correct_count, wrong_count, unattempted_count, time_taken_seconds, created_at')
+          .ilike('student_name', `%${nameQuery}%`)
+          .order('created_at', { ascending: false })
+          .limit(50);
+        data = fb.data;
+        error = fb.error;
+      }
+
+      if (error) {
+        box.innerHTML = `<div class="alert alert-error">खोजने में एरर: ${esc(error.message)}</div>`;
+        return;
+      }
+
+      historySearchResults = (data || []).map((r) => {
+        const local = findLocalAttemptById(r.id);
+        return Object.assign({}, r, { answers: r.answers || local?.answers || null });
+      });
+      renderHistoryView();
     }
 
     function renderHome() {
@@ -1746,6 +2197,11 @@
       const heading = $('homeSectionHeading');
 
       if (!sb) return;
+
+      if (homeMode === 'history') {
+        renderHistoryView();
+        return;
+      }
 
       if (quizzesCache.length === 0) {
         bc.style.display = 'none';
@@ -2067,6 +2523,43 @@
       submitQuiz(false);
     });
 
+    function updateReviewFilterLabels() {
+      const cAll = lastReviewData.length;
+      const cWrong = lastReviewData.filter((r) => r.status === 'wrong').length;
+      const cRight = lastReviewData.filter((r) => r.status === 'correct').length;
+      const cSkip = lastReviewData.filter((r) => r.status === 'skip').length;
+      $('fltAllBtn').textContent = `सभी (${cAll})`;
+      $('fltWrongBtn').textContent = `गलत (${cWrong})`;
+      $('fltCorrectBtn').textContent = `सही (${cRight})`;
+      $('fltSkipBtn').textContent = `छोड़े (${cSkip})`;
+    }
+
+    function populateResultView(meta) {
+      $('resQuizPath').textContent = `${meta.folder_name} › ${meta.subfolder_name}`;
+      $('resQuizTitle').textContent = meta.badgeText;
+      $('resScore').textContent = formatScore(meta.score);
+      $('resScoreSub').textContent = `कुल ${meta.total} में से • सटीकता ${meta.accuracy}%`;
+      $('resCorrect').textContent = meta.correct;
+      $('resWrong').textContent = meta.wrong;
+      $('resSkip').textContent = meta.skip;
+      $('resNeg').textContent = meta.wrong > 0 ? `-${(meta.wrong / 3).toFixed(2)}` : '0.00';
+      $('resTimeTaken').textContent = `नाम: ${meta.student_name} • समय: ${formatDurationText(meta.elapsedSec)}`;
+      $('saveStatus').textContent = meta.statusNote || '';
+
+      activeLbQuizId = meta.quiz_id;
+      activeResultQuizId = meta.quiz_id;
+      resultBackTarget = meta.backTarget || 'home';
+      $('resRetakeBtn').style.display = meta.quiz_id ? 'inline-flex' : 'none';
+
+      currentReviewFilter = 'all';
+      document.querySelectorAll('#reviewFilters .tab-btn').forEach((t) => t.classList.toggle('active', t.dataset.filter === 'all'));
+      $('rmSideBtn').classList.toggle('active', reviewDisplayMode === 'side');
+      $('rmCardBtn').classList.toggle('active', reviewDisplayMode === 'card');
+      updateReviewFilterLabels();
+      renderReviewList('all');
+      showView('viewResult');
+    }
+
     async function submitQuiz(autoSubmitted) {
       if (isSubmitting || !activeQuiz) return;
       isSubmitting = true;
@@ -2079,87 +2572,226 @@
         Math.max(1, Math.round((Date.now() - quizStartTime) / 1000))
       );
 
-      let correct = 0;
-      let wrong = 0;
-      let skip = 0;
-      lastReviewData = [];
+      const answersSnapshot = normalizeAnsMap(userAnswers);
+      const calc = buildReviewData(activeQuestions, answersSnapshot);
+      lastReviewData = calc.reviewData;
 
-      activeQuestions.forEach((q, idx) => {
-        const picked = userAnswers[idx] || null;
-        let status = 'skip';
-        if (!picked) {
-          skip++;
-        } else if (picked === q.ans) {
-          correct++;
-          status = 'correct';
-        } else {
-          wrong++;
-          status = 'wrong';
-        }
-        lastReviewData.push({ idx, q, picked, status });
+      // Save immediately in localStorage so user can re-check anytime on this phone
+      const localKey = `att_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      recordLocalAttempt({
+        localKey,
+        id: null,
+        quiz_id: activeQuiz.id,
+        folder_name: activeQuiz.folder_name,
+        subfolder_name: activeQuiz.subfolder_name,
+        title: activeQuiz.title,
+        question_count: total,
+        student_name: lastStudentName,
+        score: calc.finalScoreNum,
+        correct_count: calc.correct,
+        wrong_count: calc.wrong,
+        unattempted_count: calc.skip,
+        time_taken_seconds: elapsedSec,
+        answers: answersSnapshot,
+        created_at: new Date().toISOString()
       });
 
-      const negDeduction = wrong / 3;
-      const rawScore = correct - negDeduction;
-      const finalScoreNum = Math.abs(rawScore) < 0.005 ? 0 : Number(rawScore.toFixed(2));
-      const attempted = correct + wrong;
-      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+      populateResultView({
+        quiz_id: activeQuiz.id,
+        folder_name: activeQuiz.folder_name,
+        subfolder_name: activeQuiz.subfolder_name,
+        badgeText: activeQuiz.title + (autoSubmitted ? ' • Auto-Submitted' : ''),
+        score: calc.finalScoreNum,
+        total,
+        accuracy: calc.accuracy,
+        correct: calc.correct,
+        wrong: calc.wrong,
+        skip: calc.skip,
+        elapsedSec,
+        student_name: lastStudentName,
+        statusNote: 'स्कोर और आंसर शीट सेव हो रही है...',
+        backTarget: 'home'
+      });
 
-      $('resQuizPath').textContent = `${activeQuiz.folder_name} › ${activeQuiz.subfolder_name}`;
-      $('resQuizTitle').textContent = activeQuiz.title + (autoSubmitted ? ' • Auto-Submitted' : '');
-      $('resScore').textContent = formatScore(finalScoreNum);
-      $('resScoreSub').textContent = `out of ${total} • Accuracy ${accuracy}%`;
-      $('resCorrect').textContent = correct;
-      $('resWrong').textContent = wrong;
-      $('resSkip').textContent = skip;
-      $('resNeg').textContent = wrong > 0 ? `-${negDeduction.toFixed(2)}` : '0.00';
-      $('resTimeTaken').textContent = `Time Taken: ${formatDurationText(elapsedSec)} • Attempted by: ${lastStudentName}`;
-      $('saveStatus').textContent = 'स्कोर Leaderboard पर सेव हो रहा है...';
+      const basePayload = {
+        quiz_id: activeQuiz.id,
+        student_name: lastStudentName,
+        score: calc.finalScoreNum,
+        correct_count: calc.correct,
+        wrong_count: calc.wrong,
+        unattempted_count: calc.skip,
+        time_taken_seconds: elapsedSec
+      };
 
-      activeLbQuizId = activeQuiz.id;
-      document.querySelectorAll('#reviewFilters .tab-btn').forEach((t) => t.classList.toggle('active', t.dataset.filter === 'all'));
-      renderReviewList('all');
-      showView('viewResult');
+      let insertRes;
+      if (hasAnswersColumn) {
+        insertRes = await sb
+          .from('quiz_attempts')
+          .insert(Object.assign({}, basePayload, { answers: answersSnapshot }))
+          .select('id')
+          .single();
 
-      const { data, error } = await sb
-        .from('quiz_attempts')
-        .insert({
-          quiz_id: activeQuiz.id,
-          student_name: lastStudentName,
-          score: finalScoreNum,
-          correct_count: correct,
-          wrong_count: wrong,
-          unattempted_count: skip,
-          time_taken_seconds: elapsedSec
-        })
-        .select('id')
-        .single();
-
-      if (error) {
-        $('saveStatus').textContent = 'नोट: स्कोर ऑनलाइन सेव नहीं हो सका (' + error.message + ')';
+        if (insertRes.error && (insertRes.error.code === '42703' || /answers/i.test(insertRes.error.message || ''))) {
+          hasAnswersColumn = false;
+          insertRes = await sb
+            .from('quiz_attempts')
+            .insert(basePayload)
+            .select('id')
+            .single();
+        }
       } else {
-        lastAttemptId = data?.id || null;
-        $('saveStatus').textContent = 'स्कोर Leaderboard पर सेव हो गया!';
+        insertRes = await sb
+          .from('quiz_attempts')
+          .insert(basePayload)
+          .select('id')
+          .single();
+      }
+
+      if (insertRes.error) {
+        $('saveStatus').textContent = 'नोट: इस फोन पर आंसर शीट सेव है, पर ऑनलाइन सेव नहीं हो सका (' + insertRes.error.message + ')';
+      } else {
+        lastAttemptId = insertRes.data?.id || null;
+        updateLocalAttemptId(localKey, lastAttemptId);
+        $('saveStatus').textContent = hasAnswersColumn
+          ? 'स्कोर और पूरी आंसर शीट ऑनलाइन सेव हो गई!'
+          : 'स्कोर Leaderboard पर सेव हो गया! (आंसर शीट इस फोन पर सेव है — सभी फोन के लिए Supabase answers SQL चलाएं)';
       }
     }
 
+    async function openSavedAttempt(attempt, backTarget) {
+      if (!sb || !attempt) return;
+      const qMeta = quizzesCache.find((item) => Number(item.id) === Number(attempt.quiz_id));
+
+      // Check local answers if attempt row came from DB without answers
+      const localMatch = findLocalAttemptById(attempt.id);
+      const ansMap = attempt.answers || localMatch?.answers || null;
+
+      if (!ansMap) {
+        lastReviewData = [];
+        const totalEst = qMeta?.question_count || ((Number(attempt.correct_count) || 0) + (Number(attempt.wrong_count) || 0) + (Number(attempt.unattempted_count) || 0));
+        const attCount = (Number(attempt.correct_count) || 0) + (Number(attempt.wrong_count) || 0);
+        const acc = attCount > 0 ? (((Number(attempt.correct_count) || 0) / attCount) * 100).toFixed(1) : '0.0';
+        populateResultView({
+          quiz_id: attempt.quiz_id,
+          folder_name: attempt.folder_name || qMeta?.folder_name || DEFAULT_FOLDER,
+          subfolder_name: attempt.subfolder_name || qMeta?.subfolder_name || DEFAULT_SUBFOLDER,
+          badgeText: `${attempt.title || qMeta?.title || 'Test'} • सहेजा गया स्कोर`,
+          score: Number(attempt.score) || 0,
+          total: totalEst,
+          accuracy: acc,
+          correct: Number(attempt.correct_count) || 0,
+          wrong: Number(attempt.wrong_count) || 0,
+          skip: Number(attempt.unattempted_count) || 0,
+          elapsedSec: Number(attempt.time_taken_seconds) || 0,
+          student_name: attempt.student_name || '',
+          statusNote: 'इस पुराने टेस्ट के चुने हुए उत्तर सेव नहीं थे, इसलिए केवल कुल स्कोर उपलब्ध है।',
+          backTarget: backTarget || 'home'
+        });
+        return;
+      }
+
+      const cols = hasFolderColumns
+        ? 'id, folder_name, subfolder_name, title, quiz_date, duration_seconds, question_count, questions'
+        : 'id, title, quiz_date, duration_seconds, question_count, questions';
+
+      const { data: quizData, error } = await sb
+        .from('daily_quizzes')
+        .select(cols)
+        .eq('id', attempt.quiz_id)
+        .single();
+
+      if (error || !quizData || !Array.isArray(quizData.questions)) {
+        alert('इस टेस्ट के सवाल लोड नहीं हो सके: ' + (error?.message || 'Test deleted'));
+        return;
+      }
+
+      const calc = buildReviewData(quizData.questions, ansMap);
+      lastReviewData = calc.reviewData;
+      lastAttemptId = attempt.id || lastAttemptId;
+
+      populateResultView({
+        quiz_id: quizData.id,
+        folder_name: normFolder(quizData.folder_name, DEFAULT_FOLDER),
+        subfolder_name: normFolder(quizData.subfolder_name, DEFAULT_SUBFOLDER),
+        badgeText: `${quizData.title} • आंसर शीट`,
+        score: calc.finalScoreNum,
+        total: quizData.questions.length,
+        accuracy: calc.accuracy,
+        correct: calc.correct,
+        wrong: calc.wrong,
+        skip: calc.skip,
+        elapsedSec: Number(attempt.time_taken_seconds) || 0,
+        student_name: attempt.student_name || '',
+        statusNote: attempt.created_at ? `सबमिट समय: ${formatIsoDateTimeShort(attempt.created_at)}` : 'सेव की गई आंसर शीट',
+        backTarget: backTarget || 'home'
+      });
+    }
+
     function renderReviewList(filter) {
+      currentReviewFilter = filter || 'all';
       const box = $('reviewList');
-      const items = lastReviewData.filter((r) => filter === 'all' || r.status === filter);
+      if (lastReviewData.length === 0) {
+        box.innerHTML = '<div class="card empty-state">इस टेस्ट के प्रत्येक प्रश्न के चुने गए उत्तर उपलब्ध नहीं हैं (नए टेस्ट में अपने-आप सेव होंगे)।</div>';
+        return;
+      }
+
+      const items = lastReviewData.filter((r) => currentReviewFilter === 'all' || r.status === currentReviewFilter);
       if (items.length === 0) {
         box.innerHTML = '<div class="card empty-state">इस कैटेगरी में कोई प्रश्न नहीं है।</div>';
         return;
       }
 
+      // SIDE-BY-SIDE COMPACT VIEW (Question beside Your Answer, Correct Answer & Status)
+      if (reviewDisplayMode === 'side') {
+        const rowsHtml = items.map((item) => {
+          const badgeClass = item.status === 'correct' ? 'badge-success' : item.status === 'wrong' ? 'badge-danger' : 'badge-muted';
+          const badgeText = item.status === 'correct' ? '&#10003; सही (+1)' : item.status === 'wrong' ? '&#10007; गलत (-0.33)' : '&ndash; छोड़ा (0)';
+          const yourCls = item.status === 'correct' ? 'ok' : item.status === 'wrong' ? 'bad' : 'skip';
+          const yourText = item.picked
+            ? `<b>${item.picked})</b> ${esc(item.q[item.picked])}`
+            : '— छोड़ा —';
+          const rightText = `<b>${item.q.ans})</b> ${esc(item.q[item.q.ans])}`;
+          const expHtml = item.q.exp
+            ? `<div class="sbs-exp"><strong>व्याख्या:</strong> ${esc(item.q.exp)}</div>`
+            : '';
+
+          return `
+            <div class="sbs-row ${item.status}">
+              <div class="sbs-q"><span class="sbs-qnum">Q${item.idx + 1}.</span>${esc(item.q.q)}</div>
+              <div class="sbs-mobile-side">
+                <div class="sbs-ans-cell ${yourCls}"><span class="sbs-lbl">आपका:</span>${yourText}</div>
+                <div class="sbs-ans-cell ok"><span class="sbs-lbl">सही:</span>${rightText}</div>
+                <div class="sbs-status"><span class="badge ${badgeClass}">${badgeText}</span></div>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="sbs-wrap">
+            <div class="sbs-head">
+              <div>प्रश्न (Question)</div>
+              <div>आपका उत्तर</div>
+              <div>सही उत्तर</div>
+              <div style="text-align:right;">स्थिति</div>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+        return;
+      }
+
+      // FULL 4-OPTION CARD VIEW
       box.innerHTML = items.map((item) => {
         const badgeClass = item.status === 'correct' ? 'badge-success' : item.status === 'wrong' ? 'badge-danger' : 'badge-muted';
-        const badgeText = item.status === 'correct' ? 'Correct (+1)' : item.status === 'wrong' ? 'Wrong (-0.33)' : 'Skipped (0)';
+        const badgeText = item.status === 'correct' ? '&#10003; सही (+1)' : item.status === 'wrong' ? '&#10007; गलत (-0.33)' : '&ndash; छोड़ा (0)';
 
         const optsHtml = ['A', 'B', 'C', 'D'].map((k) => {
           let cls = 'rev-opt';
           if (k === item.q.ans) cls += ' correct';
           else if (k === item.picked && item.status === 'wrong') cls += ' wrong';
-          const tag = k === item.q.ans ? ' &#10003;' : (k === item.picked && item.status === 'wrong' ? ' &#10007;' : '');
+          const tag = k === item.q.ans ? ' &#10003; (सही उत्तर)' : (k === item.picked && item.status === 'wrong' ? ' &#10007; (आपका उत्तर)' : '');
           return `<div class="${cls}"><b>${k})</b> <span>${esc(item.q[k])}${tag}</span></div>`;
         }).join('');
 
@@ -2181,6 +2813,19 @@
       }).join('');
     }
 
+    $('rmSideBtn').addEventListener('click', () => {
+      reviewDisplayMode = 'side';
+      $('rmSideBtn').classList.add('active');
+      $('rmCardBtn').classList.remove('active');
+      renderReviewList(currentReviewFilter);
+    });
+    $('rmCardBtn').addEventListener('click', () => {
+      reviewDisplayMode = 'card';
+      $('rmCardBtn').classList.add('active');
+      $('rmSideBtn').classList.remove('active');
+      renderReviewList(currentReviewFilter);
+    });
+
     document.querySelectorAll('#reviewFilters .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#reviewFilters .tab-btn').forEach((b) => b.classList.remove('active'));
@@ -2193,8 +2838,18 @@
       if (activeLbQuizId) openLeaderboard(activeLbQuizId);
     });
     $('resHomeBtn').addEventListener('click', () => {
-      showView('viewHome');
-      loadQuizzes();
+      if (resultBackTarget === 'leaderboard' && activeLbQuizId) {
+        openLeaderboard(activeLbQuizId);
+      } else if (resultBackTarget === 'history') {
+        setHomeMode('history');
+        showView('viewHome');
+      } else {
+        showView('viewHome');
+        loadQuizzes();
+      }
+    });
+    $('resRetakeBtn').addEventListener('click', () => {
+      if (activeResultQuizId) openStartModal(activeResultQuizId);
     });
 
     // =========================================================
@@ -2205,7 +2860,7 @@
       const q = quizzesCache.find((item) => item.id === quizId);
       $('lbPath').textContent = q ? `${q.folder_name} › ${q.subfolder_name}` : '';
       $('lbTitle').textContent = q ? `${q.title} — Leaderboard` : 'Leaderboard';
-      $('lbMeta').textContent = q ? `${formatDisplayDate(q.quiz_date)} • Max Score: ${q.question_count} • Ranked by Score, then Time` : '';
+      $('lbMeta').textContent = q ? `${formatDisplayDate(q.quiz_date)} • Max Score: ${q.question_count} • किसी भी नाम की "देखें" बटन से आंसर शीट खोलें` : '';
       showView('viewLeaderboard');
       await fetchLeaderboardRows(quizId);
     }
@@ -2215,14 +2870,30 @@
       if (!sb) return;
       box.innerHTML = '<div class="empty-state">Leaderboard लोड हो रहा है...</div>';
 
-      const { data, error } = await sb
+      let { data, error } = await sb
         .from('quiz_attempts')
-        .select('id, student_name, score, correct_count, wrong_count, time_taken_seconds')
+        .select('id, quiz_id, student_name, score, correct_count, wrong_count, unattempted_count, time_taken_seconds, answers, created_at')
         .eq('quiz_id', quizId)
         .order('score', { ascending: false })
         .order('time_taken_seconds', { ascending: true })
         .order('id', { ascending: true })
         .limit(100);
+
+      if (error && (error.code === '42703' || /answers/i.test(error.message || ''))) {
+        hasAnswersColumn = false;
+        const fb = await sb
+          .from('quiz_attempts')
+          .select('id, quiz_id, student_name, score, correct_count, wrong_count, unattempted_count, time_taken_seconds, created_at')
+          .eq('quiz_id', quizId)
+          .order('score', { ascending: false })
+          .order('time_taken_seconds', { ascending: true })
+          .order('id', { ascending: true })
+          .limit(100);
+        data = fb.data;
+        error = fb.error;
+      } else if (!error) {
+        hasAnswersColumn = true;
+      }
 
       if (error) {
         box.innerHTML = `<div class="alert alert-error">${esc(error.message)}</div>`;
@@ -2234,16 +2905,28 @@
         return;
       }
 
-      const rowsHtml = data.map((r, i) => {
+      lbRowsCache = data.map((r) => {
+        const local = findLocalAttemptById(r.id);
+        return Object.assign({}, r, {
+          answers: r.answers || local?.answers || null,
+          isLocalMine: Boolean(local)
+        });
+      });
+
+      const rowsHtml = lbRowsCache.map((r, i) => {
         const rank = i === 0 ? '&#129351;' : i === 1 ? '&#129352;' : i === 2 ? '&#129353;' : `#${i + 1}`;
-        const isMe = lastAttemptId && r.id === lastAttemptId;
+        const isMe = (lastAttemptId && r.id === lastAttemptId) || r.isLocalMine;
+        const sheetBtn = r.answers
+          ? `<button type="button" class="btn btn-secondary btn-xs" data-lb-sheet="${i}">देखें</button>`
+          : `<span class="hint" style="margin:0;">—</span>`;
         return `
           <tr class="${isMe ? 'me' : ''}">
             <td>${rank}</td>
-            <td>${esc(r.student_name)}${isMe ? ' (You)' : ''}</td>
+            <td>${esc(r.student_name)}${isMe ? ' (आप)' : ''}</td>
             <td class="num"><strong>${formatScore(r.score)}</strong></td>
-            <td class="num">${r.correct_count}/${r.wrong_count}</td>
+            <td class="num"><span class="r-ok">${r.correct_count}</span> / <span class="r-bad">${r.wrong_count}</span></td>
             <td class="num">${esc(formatDurationText(r.time_taken_seconds))}</td>
+            <td class="num">${sheetBtn}</td>
           </tr>
         `;
       }).join('');
@@ -2255,13 +2938,21 @@
               <th>Rank</th>
               <th>Name</th>
               <th class="num">Score</th>
-              <th class="num">R / W</th>
+              <th class="num">सही/गलत</th>
               <th class="num">Time</th>
+              <th class="num">शीट</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
+
+      box.querySelectorAll('[data-lb-sheet]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const att = lbRowsCache[Number(btn.dataset.lbSheet)];
+          if (att) openSavedAttempt(att, 'leaderboard');
+        });
+      });
     }
 
     $('lbBackBtn').addEventListener('click', () => {
@@ -2367,9 +3058,16 @@
       sel.value = usedFolders.includes(prev) ? prev : '__ALL__';
 
       const warn = $('adminSchemaWarn');
+      const msgs = [];
       if (!hasFolderColumns) {
+        msgs.push('फोल्डर (Geography &rsaquo; विषय &rsaquo; Part) सेव करने के लिए <strong>Folder Update SQL</strong> Run करें।');
+      }
+      if (!hasAnswersColumn) {
+        msgs.push('सभी फोन पर पुरानी आंसर शीट देखने के लिए Supabase SQL Editor में <code>alter table public.quiz_attempts add column if not exists answers jsonb;</code> एक बार Run करें।');
+      }
+      if (msgs.length > 0) {
         warn.style.display = 'block';
-        warn.innerHTML = '<strong>ज़रूरी:</strong> फोल्डर (Geography &rsaquo; विषय &rsaquo; Part) सेव करने के लिए Supabase SQL Editor में नया <strong>Folder Update SQL</strong> एक बार Run कर लें।';
+        warn.innerHTML = '<strong>ज़रूरी:</strong> ' + msgs.join('<br/>');
       } else {
         warn.style.display = 'none';
       }
@@ -2755,6 +3453,8 @@
       if (!inTest) {
         selectedFolder = null;
         selectedSubfolder = null;
+        historySearchResults = null;
+        historySearchQuery = '';
         setHomeMode('folders');
         showView('viewHome');
         loadQuizzes();
